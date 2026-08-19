@@ -123,6 +123,7 @@
     \hspace{1pt} \faEnvelope \hspace{2pt} \texttt{neeludaylad1309@gmail.com} \hspace{1pt} $|$ 
     \hspace{1pt} \href{https://www.linkedin.com/in/neel-lad-b8ba3a1b9/}{\faLinkedin \hspace{2pt} neel-lad} \hspace{1pt} $|$
     \hspace{1pt} \href{https://github.com/Neellad}{\faGithub \hspace{2pt} Neellad} \hspace{1pt} $|$
+    \hspace{1pt} \href{https://neel-portfolio-kohl.vercel.app/}{\faGlobe \hspace{2pt} Portfolio} \hspace{1pt} $|$
     \hspace{1pt} \faMapMarker* \hspace{2pt}\texttt{Gujarat, India}
     \\ \vspace{-8pt}
 \end{center}
