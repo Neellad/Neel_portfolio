@@ -17,8 +17,8 @@ export default function Navbar() {
             onClick={() => setOpen(false)}
             className="mr-1 flex items-center gap-[7px] border-r border-border pl-2 pr-3 text-[13px] font-medium tracking-tight text-foreground"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-accent ring-[3px] ring-accent/15" />
-            <span className="hidden sm:inline">{profile.name}</span>
+            <span className="h-1.5 w-1.5 flex-none rounded-full bg-accent ring-[3px] ring-accent/15" />
+            <span className="whitespace-nowrap">{profile.name}</span>
           </Link>
 
           <div className="hidden items-center gap-1 md:flex">

@@ -1,4 +1,5 @@
 import SectionHeading from "@/components/ui/SectionHeading";
+import ResponsivePhoneFrame from "@/components/ui/ResponsivePhoneFrame";
 
 export default function LiveDemo() {
   return (
@@ -24,16 +25,10 @@ export default function LiveDemo() {
             &#8599;
           </a>
         </div>
-        <div className="flex justify-center bg-background py-8">
-          <iframe
+        <div className="bg-background px-4 py-8">
+          <ResponsivePhoneFrame
             src="/demos/schoolgrid/index.html"
             title="SchoolGrid interactive prototype"
-            width={460}
-            height={980}
-            scrolling="no"
-            className="block max-w-full"
-            style={{ border: "none" }}
-            loading="lazy"
           />
         </div>
       </div>
