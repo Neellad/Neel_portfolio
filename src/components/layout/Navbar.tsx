@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { navLinks, profile } from "@/data/resume";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -61,15 +62,18 @@ export default function Navbar() {
           >
             Let&apos;s Talk
           </Link>
+          <ThemeToggle />
         </div>
 
-        <button
-          type="button"
-          aria-label="Toggle menu"
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 md:hidden"
-        >
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="flex h-9 w-9 flex-col items-center justify-center gap-1.5"
+          >
           <span
             className={`block h-px w-5 bg-foreground transition-transform ${
               open ? "translate-y-[3px] rotate-45" : ""
@@ -80,7 +84,8 @@ export default function Navbar() {
               open ? "-translate-y-[3px] -rotate-45" : ""
             }`}
           />
-        </button>
+          </button>
+        </div>
       </nav>
 
       {open && (

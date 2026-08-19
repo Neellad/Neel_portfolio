@@ -157,5 +157,6 @@ export const navLinks = [
   { label: "Home", href: "#home" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
+  { label: "Live Demo", href: "#demo" },
   { label: "Contact", href: "#contact" },
 ];

@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#20232a;font-family:'Instrument Sans',system-ui,sans-serif;
+--bg:#f5f6f9;--surface:#ffffff;--raised:#ffffff;--sunken:#eceff5;--hi:#10141c;--mid:#5a6478;--low:#8a93a6;--hair:#e3e7ee;
+--acc:#2f5ae8;--accText:#2444c4;--accSub:#e8eeff;--ok:#0e9f6e;--okBg:#e6f7f0;--okText:#08704e;
+--warn:#c2740a;--warnBg:#fef3e2;--warnText:#93570a;--bad:#d92d20;--badBg:#fdecea;--badText:#b42318;
+--sh1:0 1px 2px rgba(16,20,28,.06);--sh2:0 2px 4px -1px rgba(16,20,28,.05),0 8px 20px -8px rgba(16,20,28,.1);
+--sh3:0 -12px 34px -8px rgba(16,20,28,.32);--skA:#e6e9f0;--skB:#f4f6fa;--navBg:rgba(255,255,255,.86);
+--chip:#10141c;--chipT:#ffffff;--scrim:rgba(16,20,28,.44);--fieldBg:#f2f4f8}
+a{color:var(--accText);text-decoration:none}a:hover{color:var(--acc)}
+@keyframes shim{0%{background-position:-340px 0}100%{background-position:340px 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes grow{0%{width:6%}100%{width:92%}}
+@keyframes sheetUp{0%{transform:translateY(102%)}100%{transform:translateY(0)}}
+@keyframes fadeIn{0%{opacity:0}100%{opacity:1}}
+@keyframes riseIn{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes toastIn{0%{opacity:0;transform:translateY(16px) scale(.96)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes pulseDot{0%,100%{opacity:.35}50%{opacity:1}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;align-items:flex-start;justify-content:center;gap:34px;padding:38px 24px 60px;box-sizing:border-box">
+
+<div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+
+<div style="width:390px;height:844px;position:relative;overflow:hidden;border-radius:46px;background:var(--bg);box-shadow:0 0 0 9px #101319,0 0 0 10px #33373f,0 40px 80px -30px rgba(0,0,0,.8);transition:background .28s ease">
+
+<sc-if value="{{ isSplash }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--splashBg);animation:fadeIn .3s ease">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:28px;animation:riseIn .5s cubic-bezier(.2,.8,.2,1)">
+    <div style="position:relative;width:112px;height:112px;border-radius:28px;background:linear-gradient(158deg,#5c7dff 0%,#2f5ae8 46%,#1c39ad 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 26px 48px -16px rgba(28,57,173,.6),0 3px 8px rgba(16,20,28,.2);overflow:hidden">
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0) 46%)"></div>
+      <div style="position:absolute;left:24px;top:24px;display:grid;grid-template-columns:repeat(2,24px);grid-template-rows:repeat(2,24px);gap:8px">
+        <div style="border-radius:7px;background:rgba(255,255,255,.22)"></div><div style="border-radius:7px;background:rgba(255,255,255,.22)"></div>
+        <div style="border-radius:7px;background:rgba(255,255,255,.22)"></div><div style="border-radius:7px;background:rgba(11,22,64,.3)"></div>
+      </div>
+      <div style="position:absolute;left:54px;top:48px;width:28px;height:28px;border-radius:8px;background:linear-gradient(150deg,#ffffff,#dbe4ff 60%,#b9c8ff);box-shadow:0 9px 16px -4px rgba(8,18,60,.6),inset 0 1px 0 rgba(255,255,255,.9)"></div>
+    </div>
+    <div style="text-align:center">
+      <div style="font:700 30px/1 'Instrument Sans',sans-serif;letter-spacing:-.038em;color:var(--hi)">SchoolGrid</div>
+      <div style="margin-top:10px;font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.18em;color:var(--low)">TIMETABLES, SOLVED</div>
+    </div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:60px;display:flex;flex-direction:column;align-items:center;gap:15px">
+    <div style="width:136px;height:3px;border-radius:2px;background:var(--hair);overflow:hidden"><div style="height:100%;border-radius:2px;background:var(--acc);animation:grow 1.9s cubic-bezier(.3,.7,.2,1) forwards"></div></div>
+    <div style="font:500 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.06em;color:var(--low)">Checking session…</div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;inset:0;overflow-y:auto;animation:fadeIn .26s ease">
+  <div style="padding:14px 24px 0;display:flex;justify-content:space-between;font:600 11.5px 'JetBrains Mono',monospace;color:var(--mid)"><span>9:41</span><span style="letter-spacing:.1em">▮▮▮</span></div>
+  <div style="padding:18px 20px 14px;display:flex;align-items:flex-start;justify-content:space-between">
+    <div>
+      <div style="font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--low)">TUE 13 AUG · TERM 2</div>
+      <div style="margin-top:9px;font:700 27px/1.08 'Instrument Sans',sans-serif;letter-spacing:-.032em;color:var(--hi)">Good morning,<br>Anita</div>
+    </div>
+    <div onClick="{{ toggleTheme }}" style="width:40px;height:40px;border-radius:999px;background:var(--accSub);display:flex;align-items:center;justify-content:center;font:600 13px 'JetBrains Mono',monospace;color:var(--accText);cursor:pointer;transition:transform .12s ease" style-active="transform:scale(.94)">AR</div>
+  </div>
+
+  <sc-if value="{{ homeLoading }}" hint-placeholder-val="{{ false }}">
+  <div style="padding:0 20px">
+    <div style="height:150px;border-radius:20px;background:linear-gradient(90deg,var(--skA) 25%,var(--skB) 50%,var(--skA) 75%);background-size:340px 100%;animation:shim 1.4s linear infinite"></div>
+    <div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div style="height:98px;border-radius:20px;background:linear-gradient(90deg,var(--skA) 25%,var(--skB) 50%,var(--skA) 75%);background-size:340px 100%;animation:shim 1.4s .1s linear infinite"></div>
+      <div style="height:98px;border-radius:20px;background:linear-gradient(90deg,var(--skA) 25%,var(--skB) 50%,var(--skA) 75%);background-size:340px 100%;animation:shim 1.4s .2s linear infinite"></div>
+    </div>
+    <div style="margin-top:10px;height:74px;border-radius:20px;background:linear-gradient(90deg,var(--skA) 25%,var(--skB) 50%,var(--skA) 75%);background-size:340px 100%;animation:shim 1.4s .15s linear infinite"></div>
+    <div style="margin-top:24px;display:flex;flex-direction:column;gap:8px">
+      <div style="height:52px;border-radius:14px;background:linear-gradient(90deg,var(--skA) 25%,var(--skB) 50%,var(--skA) 75%);background-size:340px 100%;animation:shim 1.4s .25s linear infinite"></div>
+      <div style="height:52px;border-radius:14px;background:linear-gradient(90deg,var(--skA) 25%,var(--skB) 50%,var(--skA) 75%);background-size:340px 100%;animation:shim 1.4s .3s linear infinite"></div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ homeReady }}" hint-placeholder-val="{{ true }}">
+  <div style="padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:10px;animation:riseIn .34s cubic-bezier(.2,.8,.2,1)">
+    <div onClick="{{ goTimetable }}" style="grid-column:span 2;border-radius:20px;padding:18px;background:linear-gradient(152deg,#3d67f0 0%,#2f5ae8 52%,#1f3fbd 100%);box-shadow:0 12px 26px -12px rgba(47,90,232,.66);position:relative;overflow:hidden;cursor:pointer;transition:transform .12s ease" style-active="transform:scale(.985)">
+      <div style="position:absolute;inset:0;background:radial-gradient(90% 70% at 90% 0%,rgba(255,255,255,.2),transparent 60%)"></div>
+      <div style="position:relative;display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div style="font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:rgba(255,255,255,.68)">TIMETABLE COVERAGE</div>
+          <div style="margin-top:10px;font:700 44px/1 'JetBrains Mono',monospace;letter-spacing:-.05em;color:#fff">{{ coverage }}<span style="font-size:20px;color:rgba(255,255,255,.6)">%</span></div>
+          <div style="margin-top:7px;font:400 12px 'Instrument Sans',sans-serif;color:rgba(255,255,255,.8)">{{ coverText }}</div>
+        </div>
+        <div style="padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.18);font:600 10.5px 'Instrument Sans',sans-serif;color:#fff">{{ genLabel }}</div>
+      </div>
+      <div style="position:relative;margin-top:16px;display:flex;gap:3px">
+        <sc-for list="{{ coverBars }}" as="b" hint-placeholder-count="6">
+          <div style="flex:{{ b.grow }};height:5px;border-radius:3px;background:{{ b.bg }};transition:background .3s ease"></div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div onClick="{{ goTeachers }}" style="border-radius:20px;padding:15px;background:var(--surface);box-shadow:var(--sh2);cursor:pointer;transition:transform .12s ease" style-active="transform:scale(.97)">
+      <div style="font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.13em;color:var(--low)">TEACHERS</div>
+      <div style="margin-top:9px;font:700 30px/1 'JetBrains Mono',monospace;letter-spacing:-.05em;color:var(--hi)">{{ teacherCount }}</div>
+      <div style="margin-top:9px;display:flex;align-items:center;gap:5px"><span style="width:6px;height:6px;border-radius:999px;background:var(--warn)"></span><span style="font:400 11.5px 'Instrument Sans',sans-serif;color:var(--mid)">3 on leave today</span></div>
+    </div>
+    <div onClick="{{ goStandards }}" style="border-radius:20px;padding:15px;background:var(--surface);box-shadow:var(--sh2);cursor:pointer;transition:transform .12s ease" style-active="transform:scale(.97)">
+      <div style="font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.13em;color:var(--low)">SECTIONS</div>
+      <div style="margin-top:9px;font:700 30px/1 'JetBrains Mono',monospace;letter-spacing:-.05em;color:var(--hi)">{{ sectionCount }}</div>
+      <div style="margin-top:9px;font:400 11.5px 'Instrument Sans',sans-serif;color:var(--mid)">across {{ standardCount }} standards</div>
+    </div>
+
+    <div style="grid-column:span 2;border-radius:20px;padding:15px 16px;background:var(--surface);box-shadow:var(--sh2);display:flex;align-items:center;gap:13px">
+      <div style="width:42px;height:42px;flex:none;border-radius:14px;background:var(--warnBg);display:flex;align-items:center;justify-content:center;font:700 17px 'JetBrains Mono',monospace;color:var(--warnText)">{{ pendingCount }}</div>
+      <div style="flex:1">
+        <div style="font:600 14px/1.2 'Instrument Sans',sans-serif;color:var(--hi)">Proxies pending</div>
+        <div style="margin-top:3px;font:400 11.5px 'Instrument Sans',sans-serif;color:var(--mid)">{{ pendingLine }}</div>
+      </div>
+      <div onClick="{{ goProxy }}" style="padding:10px 16px;border-radius:999px;background:var(--chip);font:600 12px 'Instrument Sans',sans-serif;color:var(--chipT);cursor:pointer;transition:transform .12s ease" style-active="transform:scale(.94)">Assign</div>
+    </div>
+  </div>
+
+  <div style="padding:22px 20px 0">
+    <div style="font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--low)">TODAY AT A GLANCE</div>
+    <div style="margin-top:12px;display:flex;flex-direction:column;gap:7px">
+      <div style="display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:14px;background:var(--surface);box-shadow:var(--sh1)">
+        <div style="width:5px;height:26px;border-radius:3px;background:var(--bad)"></div>
+        <div style="flex:1"><div style="font:600 13px/1.25 'Instrument Sans',sans-serif;color:var(--hi)">2 room double-bookings</div><div style="margin-top:2px;font:400 11px 'Instrument Sans',sans-serif;color:var(--low)">Physics Lab 2 · Wed P3, Fri P5</div></div>
+        <div style="padding:4px 9px;border-radius:999px;background:var(--badBg);font:600 10px 'Instrument Sans',sans-serif;color:var(--badText)">Conflict</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:14px;background:var(--surface);box-shadow:var(--sh1)">
+        <div style="width:5px;height:26px;border-radius:3px;background:var(--ok)"></div>
+        <div style="flex:1"><div style="font:600 13px/1.25 'Instrument Sans',sans-serif;color:var(--hi)">Workloads balanced</div><div style="margin-top:2px;font:400 11px 'Instrument Sans',sans-serif;color:var(--low)">No teacher above 26 h / week</div></div>
+        <div style="padding:4px 9px;border-radius:999px;background:var(--okBg);font:600 10px 'Instrument Sans',sans-serif;color:var(--okText)">OK</div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <div style="height:130px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isMaster }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;animation:fadeIn .26s ease">
+  <div style="padding:14px 24px 0;display:flex;justify-content:space-between;font:600 11.5px 'JetBrains Mono',monospace;color:var(--mid)"><span>9:41</span><span style="letter-spacing:.1em">▮▮▮</span></div>
+  <div style="padding:16px 20px 12px"><div style="font:700 26px/1 'Instrument Sans',sans-serif;letter-spacing:-.032em;color:var(--hi)">Master data</div></div>
+
+  <div style="padding:0 20px">
+    <div style="position:relative;padding:3px;border-radius:999px;background:var(--sunken);display:flex">
+      <div style="position:absolute;top:3px;left:3px;bottom:3px;width:{{ tabW }};border-radius:999px;background:var(--surface);box-shadow:var(--sh1);transform:translateX({{ tabX }});transition:transform .28s cubic-bezier(.2,.9,.2,1)"></div>
+      <div onClick="{{ setTab }}" data-i="0" style="position:relative;flex:1;text-align:center;padding:9px 0;font:600 11.5px 'Instrument Sans',sans-serif;color:{{ tabC0 }};cursor:pointer;transition:color .2s ease">Rooms</div>
+      <div onClick="{{ setTab }}" data-i="1" style="position:relative;flex:1;text-align:center;padding:9px 0;font:600 11.5px 'Instrument Sans',sans-serif;color:{{ tabC1 }};cursor:pointer;transition:color .2s ease">Classes</div>
+      <div onClick="{{ setTab }}" data-i="2" style="position:relative;flex:1;text-align:center;padding:9px 0;font:600 11.5px 'Instrument Sans',sans-serif;color:{{ tabC2 }};cursor:pointer;transition:color .2s ease">Teachers</div>
+      <div onClick="{{ setTab }}" data-i="3" style="position:relative;flex:1;text-align:center;padding:9px 0;font:600 11.5px 'Instrument Sans',sans-serif;color:{{ tabC3 }};cursor:pointer;transition:color .2s ease">Workloads</div>
+    </div>
+  </div>
+
+  <div style="flex:1;overflow-y:auto;padding:16px 20px 140px">
+
+    <sc-if value="{{ tabRooms }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:riseIn .28s cubic-bezier(.2,.8,.2,1)">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div style="font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--low)">DEPARTMENTS · {{ deptCount }}</div>
+        <div onClick="{{ openDept }}" style="display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:var(--accSub);font:600 11px 'Instrument Sans',sans-serif;color:var(--accText);cursor:pointer;transition:transform .12s ease" style-active="transform:scale(.94)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add</div>
+      </div>
+      <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px">
+        <sc-for list="{{ depts }}" as="d" hint-placeholder-count="3">
+          <div style="position:relative;border-radius:14px;overflow:hidden;background:var(--bad)">
+            <div onClick="{{ askDelete }}" data-id="{{ d.id }}" data-kind="department" data-name="{{ d.name }}" style="position:absolute;right:0;top:0;bottom:0;width:76px;display:flex;align-items:center;justify-content:center;font:600 11px 'Instrument Sans',sans-serif;color:#fff;cursor:pointer">Delete</div>
+            <div onPointerDown="{{ swipeDown }}" onPointerMove="{{ swipeMove }}" onPointerUp="{{ swipeUp }}" data-id="{{ d.id }}" style="position:relative;background:var(--surface);box-shadow:var(--sh1);padding:13px 14px;display:flex;align-items:center;gap:11px;transform:translateX({{ d.dx }}px);transition:transform .22s cubic-bezier(.2,.9,.2,1);touch-action:pan-y">
+              <div style="width:30px;height:30px;border-radius:10px;background:var(--accSub);display:flex;align-items:center;justify-content:center;font:600 11px 'JetBrains Mono',monospace;color:var(--accText)">{{ d.abbr }}</div>
+              <div style="flex:1"><div style="font:600 13.5px/1.2 'Instrument Sans',sans-serif;color:var(--hi)">{{ d.name }}</div><div style="margin-top:2px;font:400 11px 'Instrument Sans',sans-serif;color:var(--low)">{{ d.meta }}</div></div>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--low)" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="margin-top:24px;display:flex;align-items:center;justify-content:space-between">
+        <div style="font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--low)">ROOMS · {{ roomCount }}</div>
+        <div onClick="{{ openRoom }}" style="display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:var(--accSub);font:600 11px 'Instrument Sans',sans-serif;color:var(--accText);cursor:pointer;transition:transform .12s ease" style-active="transform:scale(.94)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add</div>
+      </div>
+      <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px">
+        <sc-for list="{{ rooms }}" as="r" hint-placeholder-count="3">
+          <div style="position:relative;border-radius:14px;overflow:hidden;background:var(--bad)">
+            <div onClick="{{ askDelete }}" data-id="{{ r.id }}" data-kind="room" data-name="{{ r.name }}" style="position:absolute;right:0;top:0;bottom:0;width:76px;display:flex;align-items:center;justify-content:center;font:600 11px 'Instrument Sans',sans-serif;color:#fff;cursor:pointer">Delete</div>
+            <div onPointerDown="{{ swipeDown }}" onPointerMove="{{ swipeMove }}" onPointerUp="{{ swipeUp }}" data-id="{{ r.id }}" style="position:relative;background:var(--surface);box-shadow:var(--sh1);padding:13px 14px;display:flex;align-items:center;gap:11px;transform:translateX({{ r.dx }}px);transition:transform .22s cubic-bezier(.2,.9,.2,1);touch-action:pan-y">
+              <div style="flex:1"><div style="font:600 13.5px/1.2 'Instrument Sans',sans-serif;color:var(--hi)">{{ r.name }}</div><div style="margin-top:2px;font:400 11px 'Instrument Sans',sans-serif;color:var(--low)">{{ r.type }}</div></div>
+              <div style="padding:3px 9px;border-radius:999px;background:var(--sunken);font:600 9.5px 'JetBrains Mono',monospace;letter-spacing:.06em;color:var(--mid)">{{ r.tag }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:14px;font:400 11px/1.5 'Instrument Sans',sans-serif;color:var(--low)">Drag a row left to reveal Delete.</div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ tabClasses }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:riseIn .28s cubic-bezier(.2,.8,.2,1)">
+      <div style="font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--low)">STANDARDS</div>
+      <div style="margin-top:10px;display:flex;gap:7px;overflow-x:auto;padding-bottom:4px">
+        <sc-for list="{{ standards }}" as="s" hint-placeholder-count="5">
+          <div onClick="{{ selectStandard }}" data-g="{{ s.grade }}" style="flex:none;padding:10px 14px;border-radius:14px;background:{{ s.bg }};box-shadow:{{ s.sh }};cursor:pointer;transition:all .2s ease;min-width:74px">
+            <div style="font:700 17px/1 'JetBrains Mono',monospace;letter-spacing:-.03em;color:{{ s.fg }}">{{ s.label }}</div>
+            <div style="margin-top:5px;font:500 9.5px/1 'JetBrains Mono',monospace;letter-spacing:.06em;color:{{ s.fg2 }}">{{ s.dept }}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="margin-top:22px;display:flex;align-items:center;justify-content:space-between">
+        <div style="font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--low)">SECTIONS OF {{ selLabel }}</div>
+        <div onClick="{{ openSection }}" style="display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:var(--accSub);font:600 11px 'Instrument Sans',sans-serif;color:var(--accText);cursor:pointer;transition:transform .12s ease" style-active="transform:scale(.94)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add</div>
+      </div>
+
+      <div style="margin-top:10px;display:flex;flex-direction:column;gap:7px">
+        <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="3">
+          <div style="padding:13px 14px;border-radius:14px;background:var(--surface);box-shadow:var(--sh1);display:flex;align-items:center;gap:12px">
+            <div style="width:32px;height:32px;border-radius:11px;background:var(--sunken);display:flex;align-items:center;justify-content:center;font:700 13px 'JetBrains Mono',monospace;color:var(--hi)">{{ sec.name }}</div>
+            <div style="flex:1">
+              <div style="font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--low)">CLASS TEACHER</div>
+              <div onClick="{{ openTeacherPick }}" data-sec="{{ sec.name }}" style="margin-top:6px;padding:8px 11px;border-radius:10px;background:var(--fieldBg);display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+                <span style="font:500 12px 'Instrument Sans',sans-serif;color:{{ sec.ctColor }}">{{ sec.ct }}</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--low)" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+              </div>
+            </div>
+            <div onClick="{{ askDelete }}" data-id="{{ sec.id }}" data-kind="section" data-name="{{ sec.full }}" style="width:34px;height:34px;border-radius:11px;background:var(--badBg);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s ease" style-active="transform:scale(.9)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--bad)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M9 7V5h6v2M7 7l1 12h8l1-12"/></svg>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ noSections }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:16px;padding:26px 18px;border-radius:18px;background:var(--surface);box-shadow:var(--sh1);text-align:center">
+        <div style="width:46px;height:46px;margin:0 auto;border-radius:15px;background:var(--accSub);display:flex;align-items:center;justify-content:center;font:700 15px 'JetBrains Mono',monospace;color:var(--accText)">A?</div>
+        <div style="margin-top:12px;font:600 14px 'Instrument Sans',sans-serif;color:var(--hi)">No sections in {{ selLabel }}</div>
+        <div style="margin-top:4px;font:400 11.5px/1.5 'Instrument Sans',sans-serif;color:var(--mid)">Sections are the classes students sit in.</div>
+        <div onClick="{{ openSection }}" style="margin-top:14px;display:inline-block;padding:10px 18px;border-radius:999px;background:var(--acc);font:600 12.5px 'Instrument Sans',sans-serif;color:#fff;cursor:pointer">Add section A</div>
+      </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ tabTeachers }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:riseIn .28s cubic-bezier(.2,.8,.2,1)">
+      <div style="display:flex;align-items:center;gap:9px">
+        <div style="flex:1;padding:11px 13px;border-radius:12px;background:var(--fieldBg);display:flex;align-items:center;gap:9px">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--low)" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+          <input value="{{ query }}" onChange="{{ setQuery }}" placeholder="Search 48 teachers" style="border:0;outline:0;background:transparent;flex:1;font:400 12.5px 'Instrument Sans',sans-serif;color:var(--hi);min-width:0"/>
+        </div>
+        <div onClick="{{ openTeacher }}" style="width:40px;height:40px;border-radius:999px;background:var(--acc);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 14px -6px rgba(47,90,232,.7);transition:transform .12s ease" style-active="transform:scale(.92)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+      </div>
+      <div style="margin-top:14px;display:flex;flex-direction:column;gap:7px">
+        <sc-for list="{{ teachers }}" as="t" hint-placeholder-count="5">
+          <div style="padding:13px 14px;border-radius:14px;background:var(--surface);box-shadow:var(--sh1);display:flex;align-items:center;gap:12px">
+            <div style="width:36px;height:36px;flex:none;border-radius:999px;background:var(--accSub);display:flex;align-items:center;justify-content:center;font:600 11.5px 'JetBrains Mono',monospace;color:var(--accText)">{{ t.initials }}</div>
+            <div style="flex:1;min-width:0">
+              <div style="font:600 13.5px/1.2 'Instrument Sans',sans-serif;color:var(--hi)">{{ t.name }}</div>
+              <div style="margin-top:3px;font:400 11px 'Instrument Sans',sans-serif;color:var(--low)">{{ t.sub }}</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font:600 12px/1 'JetBrains Mono',monospace;letter-spacing:-.02em;color:var(--hi)">{{ t.hours }}<span style="color:var(--low);font-size:9.5px">/wk</span></div>
+              <div style="margin-top:7px;display:flex;gap:3px;justify-content:flex-end">
+                <sc-for list="{{ t.days }}" as="dot" hint-placeholder-count="6">
+                  <div style="width:7px;height:7px;border-radius:999px;background:{{ dot.c }}"></div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ noTeachers }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:26px;padding:30px 18px;border-radius:18px;background:var(--surface);box-shadow:var(--sh1);text-align:center">
+        <div style="width:48px;height:48px;margin:0 auto;border-radius:999px;background:var(--sunken);display:flex;align-items:center;justify-content:center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--low)" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+        </div>
+        <div style="margin-top:12px;font:600 14px 'Instrument Sans',sans-serif;color:var(--hi)">No match for “{{ query }}”</div>
+        <div style="margin-top:4px;font:400 11.5px/1.5 'Instrument Sans',sans-serif;color:var(--mid)">Try a surname, or add the teacher.</div>
+        <div onClick="{{ clearQuery }}" style="margin-top:14px;display:inline-block;padding:10px 18px;border-radius:999px;background:var(--fieldBg);font:600 12.5px 'Instrument Sans',sans-serif;color:var(--hi);cursor:pointer">Clear search</div>
+      </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ tabWork }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:riseIn .28s cubic-bezier(.2,.8,.2,1)">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div style="font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--low)">WORKLOADS · {{ workCount }}</div>
+        <div onClick="{{ openWorkload }}" style="display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:var(--accSub);font:600 11px 'Instrument Sans',sans-serif;color:var(--accText);cursor:pointer;transition:transform .12s ease" style-active="transform:scale(.94)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New</div>
+      </div>
+      <div style="margin-top:11px;display:flex;flex-direction:column;gap:7px">
+        <sc-for list="{{ workloads }}" as="w" hint-placeholder-count="5">
+          <div style="padding:13px 14px;border-radius:14px;background:var(--surface);box-shadow:var(--sh1)">
+            <div style="display:flex;align-items:center;gap:9px">
+              <div style="font:600 14px/1.2 'Instrument Sans',sans-serif;color:var(--hi);flex:1">{{ w.subject }}</div>
+              <div style="padding:3px 9px;border-radius:999px;background:{{ w.tagBg }};font:600 9.5px 'JetBrains Mono',monospace;letter-spacing:.05em;color:{{ w.tagFg }}">{{ w.tag }}</div>
+              <div style="font:700 13px 'JetBrains Mono',monospace;letter-spacing:-.03em;color:var(--hi)">{{ w.lectures }}<span style="font-size:9px;color:var(--low)">/wk</span></div>
+            </div>
+            <div style="margin-top:5px;font:400 11.5px 'Instrument Sans',sans-serif;color:var(--mid)">{{ w.meta }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTimetable }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;animation:fadeIn .26s ease">
+  <div style="padding:14px 24px 0;display:flex;justify-content:space-between;font:600 11.5px 'JetBrains Mono',monospace;color:var(--mid)"><span>9:41</span><span style="letter-spacing:.1em">▮▮▮</span></div>
+  <div style="padding:16px 20px 12px;display:flex;align-items:flex-start;justify-content:space-between">
+    <div>
+      <div style="font:700 26px/1 'Instrument Sans',sans-serif;letter-spacing:-.032em;color:var(--hi)">Timetable</div>
+      <div style="margin-top:6px;font:500 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.06em;color:var(--low)">{{ ttSub }}</div>
+    </div>
+    <div style="display:flex;gap:7px">
+      <div onClick="{{ exportTap }}" style="width:36px;height:36px;border-radius:12px;background:{{ exportBg }};display:flex;align-items:center;justify-content:center;cursor:pointer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{ exportFg }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5M7 15h10v5H7zM5 9h14v6H5z"/></svg>
+      </div>
+      <div onClick="{{ exportTap }}" style="width:36px;height:36px;border-radius:12px;background:{{ exportBg }};display:flex;align-items:center;justify-content:center;cursor:pointer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{ exportFg }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 8l4-4 4 4M5 16v3h14v-3"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:0 20px">
+    <div style="position:relative;padding:3px;border-radius:999px;background:var(--sunken);display:flex">
+      <div style="position:absolute;top:3px;left:3px;bottom:3px;width:{{ viewW }};border-radius:999px;background:var(--surface);box-shadow:var(--sh1);transform:translateX({{ viewX }});transition:transform .28s cubic-bezier(.2,.9,.2,1)"></div>
+      <div onClick="{{ setView }}" data-v="class" style="position:relative;flex:1;text-align:center;padding:9px 0;font:600 12px 'Instrument Sans',sans-serif;color:{{ viewC0 }};cursor:pointer">Class view</div>
+      <div onClick="{{ setView }}" data-v="teacher" style="position:relative;flex:1;text-align:center;padding:9px 0;font:600 12px 'Instrument Sans',sans-serif;color:{{ viewC1 }};cursor:pointer">Teacher view</div>
+    </div>
+    <div style="margin-top:10px;display:flex;gap:7px">
+      <div onClick="{{ openFilter }}" style="flex:1;padding:10px 13px;border-radius:999px;background:var(--surface);box-shadow:var(--sh1);display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+        <span style="font:600 12px 'Instrument Sans',sans-serif;color:var(--hi)">{{ filterLabel }}</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--low)" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{ ttEmpty }}" hint-placeholder-val="{{ false }}">
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 34px 90px;animation:riseIn .3s ease">
+    <div style="width:76px;height:76px;border-radius:24px;background:var(--surface);box-shadow:var(--sh2);display:grid;grid-template-columns:repeat(3,14px);grid-template-rows:repeat(3,14px);gap:5px;align-content:center;justify-content:center">
+      <div style="border-radius:4px;background:var(--sunken)"></div><div style="border-radius:4px;background:var(--sunken)"></div><div style="border-radius:4px;background:var(--sunken)"></div>
+      <div style="border-radius:4px;background:var(--sunken)"></div><div style="border-radius:4px;background:var(--accSub)"></div><div style="border-radius:4px;background:var(--sunken)"></div>
+      <div style="border-radius:4px;background:var(--sunken)"></div><div style="border-radius:4px;background:var(--sunken)"></div><div style="border-radius:4px;box-shadow:inset 0 0 0 1.6px var(--acc)"></div>
+    </div>
+    <div style="margin-top:20px;font:700 21px/1.2 'Instrument Sans',sans-serif;letter-spacing:-.025em;color:var(--hi)">No timetable yet</div>
+    <div style="margin-top:8px;font:400 13px/1.55 'Instrument Sans',sans-serif;color:var(--mid)">The solver will place 1 088 lecture slots across 6 days using your workloads and room limits.</div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ ttGen }}" hint-placeholder-val="{{ false }}">
+  <div style="flex:1;display:flex;flex-direction:column;padding:14px 20px 0;overflow:hidden">
+    <div style="padding:12px 14px;border-radius:14px;background:var(--accSub);display:flex;align-items:center;gap:11px">
+      <span style="width:14px;height:14px;flex:none;border-radius:50%;border:2px solid rgba(47,90,232,.25);border-top-color:var(--acc);animation:spin .8s linear infinite"></span>
+      <div style="flex:1"><div style="font:600 12.5px 'Instrument Sans',sans-serif;color:var(--accText)">Solving constraints…</div><div style="margin-top:2px;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.06em;color:var(--accText);opacity:.75">{{ genStep }}</div></div>
+    </div>
+    <div style="margin-top:14px;flex:1;display:flex;flex-direction:column;gap:8px">
+      <sc-for list="{{ skelRows }}" as="row" hint-placeholder-count="7">
+        <div style="height:58px;border-radius:14px;background:linear-gradient(90deg,var(--skA) 25%,var(--skB) 50%,var(--skA) 75%);background-size:340px 100%;animation:shim 1.4s linear infinite;animation-delay:{{ row.d }}"></div>
+      </sc-for>
+    </div>
+    <div style="height:120px"></div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ ttFull }}" hint-placeholder-val="{{ false }}">
+  <div style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+    <div style="padding:14px 20px 10px;display:flex;gap:6px">
+      <sc-for list="{{ dayPills }}" as="dp" hint-placeholder-count="6">
+        <div onClick="{{ setDay }}" data-i="{{ dp.i }}" style="flex:1;text-align:center;padding:9px 0;border-radius:12px;background:{{ dp.bg }};cursor:pointer;transition:all .2s ease">
+          <div style="font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.06em;color:{{ dp.fg }}">{{ dp.label }}</div>
+        </div>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{ dragging }}" hint-placeholder-val="{{ false }}">
+    <div style="margin:0 20px 8px;padding:9px 13px;border-radius:12px;background:var(--accSub);display:flex;align-items:center;gap:9px;animation:riseIn .2s ease">
+      <div style="width:7px;height:7px;border-radius:999px;background:var(--acc);animation:pulseDot 1s ease infinite"></div>
+      <div style="flex:1;font:600 11.5px 'Instrument Sans',sans-serif;color:var(--accText)">Moving {{ dragName }} — tap a green slot</div>
+      <div onClick="{{ cancelDrag }}" style="font:600 11.5px 'Instrument Sans',sans-serif;color:var(--accText);opacity:.7;cursor:pointer">Cancel</div>
+    </div>
+    </sc-if>
+
+    <div style="flex:1;overflow-y:auto;padding:2px 20px 150px">
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <sc-for list="{{ cells }}" as="c" hint-placeholder-count="8">
+          <div onPointerDown="{{ cellDown }}" onPointerUp="{{ cellUp }}" data-p="{{ c.p }}" style="position:relative;display:flex;align-items:center;gap:12px;padding:{{ c.pad }};border-radius:{{ c.radius }};background:{{ c.bg }};box-shadow:{{ c.shadow }};transform:{{ c.transform }};opacity:{{ c.opacity }};transition:all .18s cubic-bezier(.2,.9,.2,1);cursor:{{ c.cursor }};touch-action:pan-y">
+            <div style="width:26px;flex:none;text-align:center">
+              <div style="font:700 12px/1 'JetBrains Mono',monospace;letter-spacing:-.02em;color:{{ c.pFg }}">{{ c.plabel }}</div>
+              <div style="margin-top:3px;font:500 8px/1 'JetBrains Mono',monospace;color:var(--low)">{{ c.time }}</div>
+            </div>
+            <div style="width:1px;align-self:stretch;background:{{ c.rule }}"></div>
+            <div style="flex:1;min-width:0">
+              <div style="font:600 14px/1.2 'Instrument Sans',sans-serif;letter-spacing:-.012em;color:{{ c.titleFg }}">{{ c.title }}</div>
+              <div style="margin-top:3px;font:400 11.5px 'Instrument Sans',sans-serif;color:{{ c.subFg }}">{{ c.sub }}</div>
+              <sc-if value="{{ c.second }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--hair)">
+                <div style="font:600 13px/1.2 'Instrument Sans',sans-serif;color:var(--hi)">{{ c.title2 }}</div>
+                <div style="margin-top:3px;font:400 11.5px 'Instrument Sans',sans-serif;color:var(--mid)">{{ c.sub2 }}</div>
+              </div>
+              </sc-if>
+            </div>
+            <div style="flex:none">{{ c.badge }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(180deg,transparent,var(--bg) 46%);pointer-events:none"></div>
+  <div onClick="{{ generate }}" style="position:absolute;left:20px;right:20px;bottom:104px;padding:15px;border-radius:999px;background:{{ genBg }};box-shadow:0 10px 24px -10px rgba(47,90,232,.75);display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;transition:transform .12s ease" style-active="transform:scale(.98)">
+    <sc-if value="{{ ttGen }}" hint-placeholder-val="{{ false }}"><span style="width:13px;height:13px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .8s linear infinite"></span></sc-if>
+    <span style="font:600 14.5px 'Instrument Sans',sans-serif;color:#fff">{{ genLabelBtn }}</span>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isProxy }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;animation:fadeIn .26s ease">
+  <div style="padding:14px 24px 0;display:flex;justify-content:space-between;font:600 11.5px 'JetBrains Mono',monospace;color:var(--mid)"><span>9:41</span><span style="letter-spacing:.1em">▮▮▮</span></div>
+  <div style="padding:16px 20px 12px"><div style="font:700 26px/1 'Instrument Sans',sans-serif;letter-spacing:-.032em;color:var(--hi)">Proxy cover</div></div>
+
+  <div style="padding:0 20px;display:flex;gap:6px">
+    <sc-for list="{{ dates }}" as="dt" hint-placeholder-count="5">
+      <div onClick="{{ setDate }}" data-i="{{ dt.i }}" style="flex:1;text-align:center;padding:9px 0;border-radius:14px;background:{{ dt.bg }};cursor:pointer;transition:all .2s ease">
+        <div style="font:500 8.5px/1 'JetBrains Mono',monospace;letter-spacing:.1em;color:{{ dt.fg2 }}">{{ dt.dow }}</div>
+        <div style="margin-top:5px;font:700 15px/1 'JetBrains Mono',monospace;letter-spacing:-.03em;color:{{ dt.fg }}">{{ dt.d }}</div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="padding:16px 20px 0">
+    <div style="font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--low)">WHO IS ABSENT</div>
+    <div style="margin-top:10px;display:flex;gap:7px;overflow-x:auto;padding-bottom:4px">
+      <sc-for list="{{ absentPicks }}" as="a" hint-placeholder-count="4">
+        <div onClick="{{ pickAbsent }}" data-n="{{ a.name }}" style="flex:none;display:flex;align-items:center;gap:8px;padding:8px 13px 8px 8px;border-radius:999px;background:{{ a.bg }};box-shadow:{{ a.sh }};cursor:pointer;transition:all .2s ease">
+          <div style="width:28px;height:28px;border-radius:999px;background:{{ a.avBg }};display:flex;align-items:center;justify-content:center;font:600 10.5px 'JetBrains Mono',monospace;color:{{ a.avFg }}">{{ a.initials }}</div>
+          <div>
+            <div style="font:600 12px/1.1 'Instrument Sans',sans-serif;color:{{ a.fg }}">{{ a.short }}</div>
+            <div style="margin-top:2px;font:500 9px/1 'JetBrains Mono',monospace;color:{{ a.fg2 }}">{{ a.dept }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="flex:1;overflow-y:auto;padding:18px 20px 150px">
+
+    <sc-if value="{{ proxyIdle }}" hint-placeholder-val="{{ true }}">
+    <div style="padding:36px 20px;border-radius:20px;background:var(--surface);box-shadow:var(--sh1);text-align:center;animation:riseIn .3s ease">
+      <div style="width:54px;height:54px;margin:0 auto;border-radius:999px;background:var(--sunken);display:flex;align-items:center;justify-content:center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--low)" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/></svg>
+      </div>
+      <div style="margin-top:14px;font:700 17px/1.2 'Instrument Sans',sans-serif;letter-spacing:-.02em;color:var(--hi)">Pick the absent teacher</div>
+      <div style="margin-top:7px;font:400 12.5px/1.55 'Instrument Sans',sans-serif;color:var(--mid)">We'll list every lecture they were due to<br>teach on {{ dateLong }} and who is free.</div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ proxyLoading }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:9px">
+      <div style="height:96px;border-radius:16px;background:linear-gradient(90deg,var(--skA) 25%,var(--skB) 50%,var(--skA) 75%);background-size:340px 100%;animation:shim 1.4s linear infinite"></div>
+      <div style="height:96px;border-radius:16px;background:linear-gradient(90deg,var(--skA) 25%,var(--skB) 50%,var(--skA) 75%);background-size:340px 100%;animation:shim 1.4s .12s linear infinite"></div>
+      <div style="height:96px;border-radius:16px;background:linear-gradient(90deg,var(--skA) 25%,var(--skB) 50%,var(--skA) 75%);background-size:340px 100%;animation:shim 1.4s .24s linear infinite"></div>
+      <div style="text-align:center;font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--low)">FINDING FREE TEACHERS…</div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ proxyNone }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:34px 20px;border-radius:20px;background:var(--surface);box-shadow:var(--sh1);text-align:center;animation:riseIn .3s ease">
+      <div style="width:52px;height:52px;margin:0 auto;border-radius:16px;background:var(--okBg);display:flex;align-items:center;justify-content:center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <div style="margin-top:14px;font:700 17px/1.25 'Instrument Sans',sans-serif;letter-spacing:-.02em;color:var(--hi)">Nothing to cover</div>
+      <div style="margin-top:7px;font:400 12.5px/1.55 'Instrument Sans',sans-serif;color:var(--mid)">{{ proxyTeacher }} has no lectures scheduled on {{ dateLong }}.</div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ proxyReady }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:riseIn .3s cubic-bezier(.2,.8,.2,1)">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div style="font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--low)">{{ affectedLabel }}</div>
+        <div style="padding:3px 9px;border-radius:999px;background:var(--warnBg);font:600 10px 'Instrument Sans',sans-serif;color:var(--warnText)">{{ remainLabel }}</div>
+      </div>
+      <div style="margin-top:11px;display:flex;flex-direction:column;gap:9px">
+        <sc-for list="{{ affected }}" as="a" hint-placeholder-count="3">
+          <div style="padding:14px;border-radius:16px;background:{{ a.cardBg }};box-shadow:{{ a.cardSh }}">
+            <div style="display:flex;align-items:center;gap:9px">
+              <div style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--low)">{{ a.slot }}</div>
+              <div style="flex:1"></div>
+              <div style="padding:3px 9px;border-radius:999px;background:{{ a.badgeBg }};font:600 10px 'Instrument Sans',sans-serif;color:{{ a.badgeFg }}">{{ a.badge }}</div>
+            </div>
+            <div style="margin-top:7px;font:600 15px/1.2 'Instrument Sans',sans-serif;letter-spacing:-.015em;color:var(--hi)">{{ a.subject }}</div>
+            <div style="margin-top:3px;font:400 11.5px 'Instrument Sans',sans-serif;color:var(--mid)">{{ a.room }}</div>
+
+            <sc-if value="{{ a.blocked }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:11px;display:flex;gap:9px;align-items:flex-start;padding:11px 12px;border-radius:12px;background:var(--badBg)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--bad)" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:1px"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg>
+              <div>
+                <div style="font:600 11.5px 'Instrument Sans',sans-serif;color:var(--badText)">No teacher is free this period</div>
+                <div style="margin-top:3px;font:400 11px/1.45 'Instrument Sans',sans-serif;color:var(--badText);opacity:.8">All 7 Mathematics staff are teaching. Merge the class or move the lecture.</div>
+              </div>
+            </div>
+            <div style="margin-top:10px;display:flex;gap:7px">
+              <div onClick="{{ notifyTap }}" style="flex:1;text-align:center;padding:11px;border-radius:999px;background:var(--fieldBg);font:600 12px 'Instrument Sans',sans-serif;color:var(--hi);cursor:pointer">Merge with 11-B</div>
+              <div onClick="{{ notifyTap }}" style="flex:1;text-align:center;padding:11px;border-radius:999px;background:var(--fieldBg);font:600 12px 'Instrument Sans',sans-serif;color:var(--hi);cursor:pointer">Free period</div>
+            </div>
+            </sc-if>
+
+            <sc-if value="{{ a.assignable }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:11px;display:flex;gap:8px;align-items:center">
+              <div onClick="{{ openCands }}" data-p="{{ a.p }}" style="flex:1;padding:11px 12px;border-radius:12px;background:var(--fieldBg);display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+                <span style="font:500 12px 'Instrument Sans',sans-serif;color:{{ a.pickFg }}">{{ a.pick }}</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--low)" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+              </div>
+              <div onClick="{{ assign }}" data-p="{{ a.p }}" style="padding:11px 17px;border-radius:999px;background:{{ a.btnBg }};font:600 12px 'Instrument Sans',sans-serif;color:{{ a.btnFg }};cursor:{{ a.btnCur }};display:flex;align-items:center;gap:7px;transition:all .16s ease">
+                <sc-if value="{{ a.busy }}" hint-placeholder-val="{{ false }}"><span style="width:11px;height:11px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .8s linear infinite"></span></sc-if>
+                {{ a.btnLabel }}
+              </div>
+            </div>
+            </sc-if>
+
+            <sc-if value="{{ a.done }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:11px;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:var(--okBg)">
+              <div style="width:26px;height:26px;border-radius:999px;background:var(--ok);display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></div>
+              <div style="flex:1;font:600 12px 'Instrument Sans',sans-serif;color:var(--okText)">{{ a.assignedTo }}</div>
+              <div onClick="{{ undoAssign }}" data-p="{{ a.p }}" style="font:600 11.5px 'Instrument Sans',sans-serif;color:var(--okText);opacity:.75;cursor:pointer">Undo</div>
+            </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;left:50%;transform:translateX(-50%);bottom:26px;padding:6px;border-radius:999px;background:var(--navBg);backdrop-filter:blur(16px);box-shadow:0 12px 30px -8px rgba(16,20,28,.3),inset 0 1px 0 rgba(255,255,255,.06);display:flex;gap:2px;align-items:center;z-index:3">
+  <div onClick="{{ goHome }}" style="display:flex;align-items:center;gap:7px;padding:11px 15px;border-radius:999px;background:{{ n0bg }};cursor:pointer;transition:all .26s cubic-bezier(.2,.9,.2,1)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{ n0fg }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20H4z"/></svg>
+    <sc-if value="{{ n0on }}" hint-placeholder-val="{{ true }}"><span style="font:600 12.5px 'Instrument Sans',sans-serif;color:{{ n0fg }};white-space:nowrap">Home</span></sc-if>
+  </div>
+  <div onClick="{{ goMaster }}" style="display:flex;align-items:center;gap:7px;padding:11px 15px;border-radius:999px;background:{{ n1bg }};cursor:pointer;transition:all .26s cubic-bezier(.2,.9,.2,1)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{ n1fg }}" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    <sc-if value="{{ n1on }}" hint-placeholder-val="{{ false }}"><span style="font:600 12.5px 'Instrument Sans',sans-serif;color:{{ n1fg }};white-space:nowrap">Data</span></sc-if>
+  </div>
+  <div onClick="{{ goTimetable }}" style="display:flex;align-items:center;gap:7px;padding:11px 15px;border-radius:999px;background:{{ n2bg }};cursor:pointer;transition:all .26s cubic-bezier(.2,.9,.2,1)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{ n2fg }}" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/></svg>
+    <sc-if value="{{ n2on }}" hint-placeholder-val="{{ false }}"><span style="font:600 12.5px 'Instrument Sans',sans-serif;color:{{ n2fg }};white-space:nowrap">Grid</span></sc-if>
+  </div>
+  <div onClick="{{ goProxy }}" style="position:relative;display:flex;align-items:center;gap:7px;padding:11px 15px;border-radius:999px;background:{{ n3bg }};cursor:pointer;transition:all .26s cubic-bezier(.2,.9,.2,1)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{ n3fg }}" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/></svg>
+    <sc-if value="{{ n3on }}" hint-placeholder-val="{{ false }}"><span style="font:600 12.5px 'Instrument Sans',sans-serif;color:{{ n3fg }};white-space:nowrap">Proxy</span></sc-if>
+    <sc-if value="{{ showBadge }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;top:7px;right:11px;width:8px;height:8px;border-radius:999px;background:var(--warn);box-shadow:0 0 0 2px var(--navBg)"></span></sc-if>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeSheet }}" style="position:absolute;inset:0;background:var(--scrim);animation:fadeIn .22s ease;z-index:5"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;z-index:6;border-radius:28px 28px 46px 46px;background:var(--surface);box-shadow:var(--sh3);animation:sheetUp .34s cubic-bezier(.16,.9,.24,1);max-height:88%;overflow-y:auto">
+  <div style="padding:10px 0 0"><div style="width:36px;height:4px;border-radius:2px;background:var(--hair);margin:0 auto"></div></div>
+
+  <sc-if value="{{ sheetForm }}" hint-placeholder-val="{{ false }}">
+  <div style="padding:16px 20px 34px">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+      <div>
+        <div style="font:700 20px/1.2 'Instrument Sans',sans-serif;letter-spacing:-.024em;color:var(--hi)">{{ sheetTitle }}</div>
+        <div style="margin-top:4px;font:400 12px 'Instrument Sans',sans-serif;color:var(--mid)">{{ sheetSub }}</div>
+      </div>
+      <div onClick="{{ closeSheet }}" style="width:32px;height:32px;flex:none;border-radius:999px;background:var(--fieldBg);display:flex;align-items:center;justify-content:center;cursor:pointer">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--mid)" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </div>
+    </div>
+
+    <div style="margin-top:18px;display:flex;flex-direction:column;gap:14px">
+      <sc-for list="{{ fields }}" as="f" hint-placeholder-count="3">
+        <div>
+          <div style="font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--low)">{{ f.label }}</div>
+          <sc-if value="{{ f.isText }}" hint-placeholder-val="{{ true }}">
+          <input value="{{ f.value }}" onChange="{{ setField }}" onFocus="{{ focusField }}" onBlur="{{ blurField }}" data-k="{{ f.key }}" placeholder="{{ f.ph }}" style="margin-top:8px;width:100%;box-sizing:border-box;padding:13px 14px;border:0;outline:0;border-radius:12px;background:{{ f.bg }};box-shadow:{{ f.ring }};font:400 13.5px 'Instrument Sans',sans-serif;color:var(--hi);transition:box-shadow .18s ease"/>
+          </sc-if>
+          <sc-if value="{{ f.isPick }}" hint-placeholder-val="{{ false }}">
+          <div onClick="{{ cyclePick }}" data-k="{{ f.key }}" style="margin-top:8px;padding:13px 14px;border-radius:12px;background:{{ f.bg }};box-shadow:{{ f.ring }};display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+            <span style="font:500 13.5px 'Instrument Sans',sans-serif;color:{{ f.fg }}">{{ f.display }}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--low)" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          </sc-if>
+          <sc-if value="{{ f.isDays }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:8px;display:flex;gap:6px">
+            <sc-for list="{{ f.days }}" as="d" hint-placeholder-count="6">
+              <div onClick="{{ toggleDay }}" data-i="{{ d.i }}" style="flex:1;height:42px;border-radius:12px;background:{{ d.bg }};display:flex;align-items:center;justify-content:center;font:600 11.5px 'JetBrains Mono',monospace;color:{{ d.fg }};cursor:pointer;transition:all .18s ease">{{ d.l }}</div>
+            </sc-for>
+          </div>
+          </sc-if>
+          <sc-if value="{{ f.error }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:6px;display:flex;align-items:center;gap:6px">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--bad)" stroke-width="2.2" stroke-linecap="round"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg>
+            <span style="font:500 11px 'Instrument Sans',sans-serif;color:var(--badText)">{{ f.error }}</span>
+          </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{ hasSteps }}" hint-placeholder-val="{{ false }}">
+    <div style="margin-top:18px;display:flex;align-items:center;gap:8px">
+      <div style="flex:1;height:3px;border-radius:2px;background:{{ st1 }}"></div>
+      <div style="flex:1;height:3px;border-radius:2px;background:{{ st2 }}"></div>
+      <div style="flex:1;height:3px;border-radius:2px;background:{{ st3 }}"></div>
+      <div style="font:500 9.5px 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--low)">{{ stepLabel }}</div>
+    </div>
+    </sc-if>
+
+    <div style="margin-top:20px;display:flex;gap:9px">
+      <div onClick="{{ closeSheet }}" style="flex:1;text-align:center;padding:14px;border-radius:999px;background:var(--fieldBg);font:600 13.5px 'Instrument Sans',sans-serif;color:var(--hi);cursor:pointer;transition:transform .12s ease" style-active="transform:scale(.97)">Cancel</div>
+      <div onClick="{{ submitSheet }}" style="flex:1.5;text-align:center;padding:14px;border-radius:999px;background:var(--acc);font:600 13.5px 'Instrument Sans',sans-serif;color:#fff;cursor:pointer;box-shadow:0 8px 18px -8px rgba(47,90,232,.8);transition:transform .12s ease" style-active="transform:scale(.97)">{{ submitLabel }}</div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ sheetConfirm }}" hint-placeholder-val="{{ false }}">
+  <div style="padding:18px 20px 34px">
+    <div style="display:flex;align-items:center;gap:11px">
+      <div style="width:36px;height:36px;border-radius:12px;background:var(--badBg);display:flex;align-items:center;justify-content:center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--bad)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M9 7V5h6v2M7 7l1 12h8l1-12"/></svg>
+      </div>
+      <div style="flex:1">
+        <div style="font:700 18px/1.2 'Instrument Sans',sans-serif;letter-spacing:-.02em;color:var(--hi)">Delete {{ delName }}?</div>
+        <div style="margin-top:3px;font:400 12px 'Instrument Sans',sans-serif;color:var(--mid)">{{ delKind }}</div>
+      </div>
+    </div>
+    <div style="margin-top:14px;padding:13px;border-radius:14px;background:var(--warnBg);display:flex;gap:10px;align-items:flex-start">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:1px"><path d="M12 9v4M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg>
+      <div style="font:400 12px/1.5 'Instrument Sans',sans-serif;color:var(--warnText)">{{ delWarn }}</div>
+    </div>
+    <div style="margin-top:18px;display:flex;gap:9px">
+      <div onClick="{{ closeSheet }}" style="flex:1;text-align:center;padding:14px;border-radius:999px;background:var(--fieldBg);font:600 13.5px 'Instrument Sans',sans-serif;color:var(--hi);cursor:pointer">Keep</div>
+      <div onClick="{{ confirmDelete }}" style="flex:1;text-align:center;padding:14px;border-radius:999px;background:var(--bad);font:600 13.5px 'Instrument Sans',sans-serif;color:#fff;cursor:pointer;transition:transform .12s ease" style-active="transform:scale(.97)">Delete</div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ sheetConflict }}" hint-placeholder-val="{{ false }}">
+  <div style="padding:18px 20px 34px">
+    <div style="display:flex;align-items:center;gap:11px">
+      <div style="width:36px;height:36px;border-radius:12px;background:var(--badBg);display:flex;align-items:center;justify-content:center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--bad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.01"/><path d="M10.3 4.2 2.9 17.5A2 2 0 0 0 4.6 20.5h14.8a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/></svg>
+      </div>
+      <div style="flex:1">
+        <div style="font:700 18px/1.2 'Instrument Sans',sans-serif;letter-spacing:-.02em;color:var(--hi)">Can't move here</div>
+        <div style="margin-top:3px;font:400 12px 'Instrument Sans',sans-serif;color:var(--mid)">{{ conflictSlot }}</div>
+      </div>
+    </div>
+    <div style="margin-top:15px;display:flex;flex-direction:column;gap:8px">
+      <sc-for list="{{ conflictReasons }}" as="r" hint-placeholder-count="2">
+        <div style="padding:12px 13px;border-radius:13px;background:var(--fieldBg);display:flex;gap:11px;align-items:flex-start">
+          <div style="width:5px;flex:none;height:30px;border-radius:3px;background:{{ r.color }}"></div>
+          <div>
+            <div style="font:600 12.5px 'Instrument Sans',sans-serif;color:var(--hi)">{{ r.title }}</div>
+            <div style="margin-top:3px;font:400 11.5px/1.45 'Instrument Sans',sans-serif;color:var(--mid)">{{ r.body }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:18px;display:flex;gap:9px">
+      <div onClick="{{ closeSheet }}" style="flex:1;text-align:center;padding:14px;border-radius:999px;background:var(--fieldBg);font:600 13.5px 'Instrument Sans',sans-serif;color:var(--hi);cursor:pointer">Dismiss</div>
+      <div onClick="{{ closeSheet }}" style="flex:1.4;text-align:center;padding:14px;border-radius:999px;background:var(--acc);font:600 13.5px 'Instrument Sans',sans-serif;color:#fff;cursor:pointer">Show free slots</div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ sheetList }}" hint-placeholder-val="{{ false }}">
+  <div style="padding:16px 20px 34px">
+    <div style="font:700 19px/1.2 'Instrument Sans',sans-serif;letter-spacing:-.022em;color:var(--hi)">{{ sheetTitle }}</div>
+    <div style="margin-top:4px;font:400 12px 'Instrument Sans',sans-serif;color:var(--mid)">{{ sheetSub }}</div>
+    <div style="margin-top:15px;display:flex;flex-direction:column;gap:7px">
+      <sc-for list="{{ listItems }}" as="it" hint-placeholder-count="4">
+        <div onClick="{{ chooseListItem }}" data-v="{{ it.value }}" style="padding:13px 14px;border-radius:14px;background:{{ it.bg }};box-shadow:{{ it.sh }};display:flex;align-items:center;gap:11px;cursor:pointer;transition:all .16s ease">
+          <div style="width:32px;height:32px;flex:none;border-radius:999px;background:{{ it.avBg }};display:flex;align-items:center;justify-content:center;font:600 11px 'JetBrains Mono',monospace;color:{{ it.avFg }}">{{ it.initials }}</div>
+          <div style="flex:1">
+            <div style="font:600 13.5px/1.2 'Instrument Sans',sans-serif;color:var(--hi)">{{ it.label }}</div>
+            <div style="margin-top:2px;font:400 11px 'Instrument Sans',sans-serif;color:var(--low)">{{ it.meta }}</div>
+          </div>
+          <div style="padding:3px 9px;border-radius:999px;background:{{ it.loadBg }};font:600 10px 'JetBrains Mono',monospace;color:{{ it.loadFg }}">{{ it.load }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:20px;right:20px;bottom:96px;z-index:7;padding:13px 15px;border-radius:16px;background:var(--chip);box-shadow:0 14px 30px -10px rgba(0,0,0,.5);display:flex;align-items:center;gap:11px;animation:toastIn .3s cubic-bezier(.2,.9,.2,1)">
+  <div style="width:20px;height:20px;flex:none;border-radius:999px;background:var(--ok);display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></div>
+  <div style="flex:1;font:500 12.5px 'Instrument Sans',sans-serif;color:var(--chipT)">{{ toast }}</div>
+  <div onClick="{{ hideToast }}" style="font:600 12px 'Instrument Sans',sans-serif;color:var(--toastAct);cursor:pointer">Undo</div>
+</div>
+</sc-if>
+
+</div>
+
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;width:390px">
+  <div onClick="{{ toggleTheme }}" style="padding:9px 15px;border-radius:999px;background:#2c303a;font:600 11.5px 'Instrument Sans',sans-serif;color:#dfe3ea;cursor:pointer">{{ themeLabel }}</div>
+  <div onClick="{{ replay }}" style="padding:9px 15px;border-radius:999px;background:#2c303a;font:600 11.5px 'Instrument Sans',sans-serif;color:#dfe3ea;cursor:pointer">Replay splash</div>
+  <div onClick="{{ resetTT }}" style="padding:9px 15px;border-radius:999px;background:#2c303a;font:600 11.5px 'Instrument Sans',sans-serif;color:#dfe3ea;cursor:pointer">Reset timetable</div>
+</div>
+
+</div>
+
+<div style="width:290px;padding-top:8px;color:#c6cbd4">
+  <div style="font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:#7c8390">HOW TO DRIVE IT</div>
+  <div style="margin-top:14px;display:flex;flex-direction:column;gap:13px;font:400 12px/1.6 'Instrument Sans',sans-serif">
+    <div><b style="color:#fff">Timetable</b> — tap Generate to watch the solver state and grid skeleton. Then press and hold any lecture row for half a second: it lifts, free slots turn green and double-booked ones go red. Tap a green row to move it, a red one to see why it's blocked.</div>
+    <div><b style="color:#fff">Master data</b> — drag a department or room row to the left to reveal Delete. The Workloads “New” button is the cascading three-step form; submit it empty once to see validation.</div>
+    <div><b style="color:#fff">Proxy cover</b> — pick a date, then an absent teacher. Mrs. Iyer has three affected periods including one with nobody free; Mr. Rao has none, which is the empty state.</div>
+    <div><b style="color:#fff">Theme</b> — the avatar on the dashboard or the button below the phone switches the fully-designed dark theme.</div>
+  </div>
+  <div style="margin-top:20px;font:400 11.5px/1.6 'Instrument Sans',sans-serif;color:#8b919c">Brand, tokens, type scale and the state gallery live in <b style="color:#c6cbd4">SchoolGrid Redesign.dc.html</b>.</div>
+</div>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:760,&quot;height&quot;:980}}">
+const LIGHT = {bg:'#f5f6f9',surface:'#ffffff',raised:'#ffffff',sunken:'#eceff5',hi:'#10141c',mid:'#5a6478',low:'#8a93a6',hair:'#e3e7ee',acc:'#2f5ae8',accText:'#2444c4',accSub:'#e8eeff',ok:'#0e9f6e',okBg:'#e6f7f0',okText:'#08704e',warn:'#c2740a',warnBg:'#fef3e2',warnText:'#93570a',bad:'#d92d20',badBg:'#fdecea',badText:'#b42318',sh1:'0 1px 2px rgba(16,20,28,.06)',sh2:'0 2px 4px -1px rgba(16,20,28,.05),0 8px 20px -8px rgba(16,20,28,.1)',sh3:'0 -12px 34px -8px rgba(16,20,28,.32)',skA:'#e6e9f0',skB:'#f4f6fa',navBg:'rgba(255,255,255,.86)',chip:'#10141c',chipT:'#ffffff',scrim:'rgba(16,20,28,.44)',fieldBg:'#f2f4f8'};
+const DARK = {bg:'#0b0d12',surface:'#14181f',raised:'#1c212b',sunken:'#1c212b',hi:'#f2f4f8',mid:'#99a2b4',low:'#6b7385',hair:'rgba(255,255,255,.09)',acc:'#2f5ae8',accText:'#9db3ff',accSub:'#1c2547',ok:'#34d399',okBg:'#10352a',okText:'#4ade9f',warn:'#f5b23d',warnBg:'#3a2a10',warnText:'#f5b23d',bad:'#ff6b60',badBg:'#3a1815',badText:'#ff9c94',sh1:'inset 0 1px 0 rgba(255,255,255,.05)',sh2:'inset 0 1px 0 rgba(255,255,255,.06),0 10px 24px -12px rgba(0,0,0,.8)',sh3:'0 -14px 40px -8px rgba(0,0,0,.8)',skA:'#181d25',skB:'#232935',navBg:'rgba(28,33,43,.9)',chip:'#1c212b',chipT:'#f2f4f8',scrim:'rgba(0,0,0,.6)',fieldBg:'#1c212b'};
+
+const DAYS = ['MON','TUE','WED','THU','FRI','SAT'];
+const TIMES = ['8:00','8:45','9:30','10:15','11:20','12:05','13:30','14:15'];
+const SUBJ = [
+  {s:'Mathematics', t:'Mrs. S. Iyer', r:'Room 204'},
+  {s:'Physics', t:'Mr. K. Rao', r:'Physics Lab 2'},
+  {s:'English', t:'Ms. D. Nair', r:'Room 101'},
+  {s:'History', t:'Mr. A. Menon', r:'Room 101'},
+  {s:'Chemistry', t:'Mrs. P. Shah', r:'Physics Lab 2'},
+  {s:'Geography', t:'Mr. A. Menon', r:'Room 204'},
+  {s:'Biology', t:'Mrs. P. Shah', r:'Physics Lab 2'},
+  {s:'Phys. Ed.', t:'Mr. V. Bose', r:'Field A'}
+];
+const TEACHERS = [
+  {name:'Mrs. S. Iyer', dept:'Mathematics', hours:24, cont:3, days:[1,1,1,1,0,1]},
+  {name:'Mr. K. Rao', dept:'Science', hours:16, cont:2, days:[1,1,1,1,1,1]},
+  {name:'Ms. D. Nair', dept:'Languages', hours:19, cont:3, days:[1,1,1,1,1,0]},
+  {name:'Mr. A. Menon', dept:'Social Studies', hours:22, cont:2, days:[1,0,1,1,1,1]},
+  {name:'Mrs. P. Shah', dept:'Science', hours:26, cont:4, days:[1,1,1,1,1,1]},
+  {name:'Mr. V. Bose', dept:'Phys. Education', hours:12, cont:2, days:[0,1,1,0,1,1]}
+];
+const DEPTS = [
+  {id:'d1', name:'Mathematics', meta:'4 standards · 7 teachers'},
+  {id:'d2', name:'Science', meta:'5 standards · 11 teachers'},
+  {id:'d3', name:'Languages', meta:'3 standards · 9 teachers'},
+  {id:'d4', name:'Social Studies', meta:'3 standards · 6 teachers'}
+];
+const ROOMS = [
+  {id:'r1', name:'Room 101', type:'Classroom · capacity 40', tag:'CLASS'},
+  {id:'r2', name:'Room 204', type:'Classroom · capacity 36', tag:'CLASS'},
+  {id:'r3', name:'Physics Lab 2', type:'Laboratory · capacity 32', tag:'LAB'},
+  {id:'r4', name:'Auditorium', type:'Shared · capacity 220', tag:'AUD'},
+  {id:'r5', name:'Field A', type:'Playground · outdoor', tag:'PLAY'}
+];
+const STANDARDS = [6,7,8,9,10,11,12];
+const STD_DEPT = {6:'SCIENCE',7:'SCIENCE',8:'MATHS',9:'MATHS',10:'SCIENCE',11:'LANG',12:'LANG'};
+const SECTIONS = {6:['A','B'],7:['A','B','C'],8:['A','B','C'],9:['A','B'],10:['A','B','C'],11:['A'],12:[]};
+const SEC_CT = {'8-A':'Mrs. S. Iyer','8-B':'Mr. K. Rao','9-A':'Ms. D. Nair','10-B':'Mrs. P. Shah'};
+const WORK = [
+  {subject:'Algebra II', teacher:'Mrs. S. Iyer', sec:'8-A', room:'Room 204', lectures:6, tag:'CORE'},
+  {subject:'Physics — Mechanics', teacher:'Mr. K. Rao', sec:'10-B', room:'Physics Lab 2', lectures:5, tag:'CONSEC'},
+  {subject:'English Literature', teacher:'Ms. D. Nair', sec:'9-A', room:'Room 101', lectures:4, tag:'CORE'},
+  {subject:'French (elective)', teacher:'Ms. D. Nair', sec:'11-A', room:'Room 101', lectures:3, tag:'PARALLEL'},
+  {subject:'World History', teacher:'Mr. A. Menon', sec:'8-B', room:'Room 101', lectures:4, tag:'CORE'},
+  {subject:'Organic Chemistry', teacher:'Mrs. P. Shah', sec:'10-A', room:'Physics Lab 2', lectures:5, tag:'CONSEC'}
+];
+const CANDS = [
+  {name:'Mr. K. Rao', dept:'Science', load:16},
+  {name:'Mr. V. Bose', dept:'Phys. Education', load:12},
+  {name:'Ms. D. Nair', dept:'Languages', load:19},
+  {name:'Mrs. P. Shah', dept:'Science', load:26}
+];
+const ROOM_TYPES = ['Classroom','Laboratory','Playground','Auditorium'];
+const DATES = [
+  {d:12, dow:'MON', long:'Mon 12 Aug'},
+  {d:13, dow:'TUE', long:'Tue 13 Aug'},
+  {d:14, dow:'WED', long:'Wed 14 Aug'},
+  {d:15, dow:'THU', long:'Thu 15 Aug'},
+  {d:16, dow:'FRI', long:'Fri 16 Aug'}
+];
+
+function initials(n){
+  const p = String(n).replace(/^(Mrs\.|Mr\.|Ms\.)\s*/,'').split(/[\s.]+/).filter(Boolean);
+  return ((p[0]||'')[0] + (p[p.length-1]||'')[0]).toUpperCase();
+}
+
+class Component extends DCLogic {
+  state = {
+    dark:false, screen:'splash', homeLoading:true,
+    tab:0, sel:8, query:'',
+    depts:DEPTS.slice(), rooms:ROOMS.slice(), sections:null,
+    tt:'empty', view:'class', day:2, grid:null, picked:null, genStep:'STEP 1/5 · READING WORKLOADS',
+    sheet:null, form:{}, err:{}, focus:null, wlStep:0, delTarget:null, conflict:null, candFor:null,
+    proxyTeacher:null, proxyLoading:false, dateIdx:2, picks:{}, assigned:{}, busy:null,
+    swipe:{}, swipeId:null, swipeStart:0,
+    toast:null
+  };
+
+  componentDidMount(){
+    this.applyTheme();
+    this.timers = [];
+    this.boot();
+  }
+  componentWillUnmount(){ (this.timers||[]).forEach(clearTimeout); }
+  componentDidUpdate(pp, ps){ if(ps.dark !== this.state.dark) this.applyTheme(); }
+
+  later(fn, ms){ const t = setTimeout(fn, ms); (this.timers=this.timers||[]).push(t); return t; }
+
+  boot(){
+    this.later(()=>{
+      this.setState({screen:'home', homeLoading:true});
+      this.later(()=>this.setState({homeLoading:false}), 1150);
+    }, 2050);
+  }
+
+  applyTheme(){
+    const t = this.state.dark ? DARK : LIGHT;
+    const s = document.body.style;
+    Object.keys(t).forEach(k => s.setProperty('--'+k, t[k]));
+  }
+
+  buildGrid(){
+    const g = [];
+    for(let d=0; d<6; d++){
+      const row = [];
+      for(let p=0; p<8; p++){
+        const x = SUBJ[(d*3 + p*5) % SUBJ.length];
+        row.push({s:x.s, t:x.t, r:x.r, parallel:(d===2 && p===6)});
+      }
+      g.push(row);
+    }
+    return g;
+  }
+
+  say(msg){ this.setState({toast:msg}); this.later(()=>this.setState({toast:null}), 3200); }
+
+  // ---- navigation
+  go = (screen) => () => { this.setState({screen, sheet:null, picked:null}); };
+  goHome = this.go('home');
+  goMaster = this.go('master');
+  goTimetable = this.go('timetable');
+  goProxy = this.go('proxy');
+  goTeachers = () => this.setState({screen:'master', tab:2});
+  goStandards = () => this.setState({screen:'master', tab:1});
+  toggleTheme = () => this.setState(s => ({dark: !s.dark}), () => this.applyTheme());
+  replay = () => { this.setState({screen:'splash', homeLoading:true}); this.boot(); };
+  resetTT = () => this.setState({tt:'empty', picked:null, grid:null});
+  hideToast = () => this.setState({toast:null});
+
+  // ---- master data
+  setTab = (e) => this.setState({tab: Number(e.currentTarget.dataset.i)});
+  selectStandard = (e) => this.setState({sel: Number(e.currentTarget.dataset.g)});
+  setQuery = (e) => this.setState({query: e.target.value});
+  clearQuery = () => this.setState({query:''});
+
+  swipeDown = (e) => { this.setState({swipeId:e.currentTarget.dataset.id, swipeStart:e.clientX}); };
+  swipeMove = (e) => {
+    const id = e.currentTarget.dataset.id;
+    if(this.state.swipeId !== id) return;
+    const dx = Math.max(-76, Math.min(0, e.clientX - this.state.swipeStart));
+    this.setState(s => ({swipe: Object.assign({}, s.swipe, {[id]: dx})}));
+  };
+  swipeUp = (e) => {
+    const id = e.currentTarget.dataset.id;
+    const dx = this.state.swipe[id] || 0;
+    this.setState(s => ({swipeId:null, swipe: Object.assign({}, s.swipe, {[id]: dx < -42 ? -76 : 0})}));
+  };
+
+  askDelete = (e) => {
+    const d = e.currentTarget.dataset;
+    this.setState({sheet:'confirm', delTarget:{id:d.id, kind:d.kind, name:d.name}});
+  };
+  confirmDelete = () => {
+    const t = this.state.delTarget || {};
+    this.setState(s => ({
+      sheet:null,
+      depts: t.kind==='department' ? s.depts.filter(x=>x.id!==t.id) : s.depts,
+      rooms: t.kind==='room' ? s.rooms.filter(x=>x.id!==t.id) : s.rooms,
+      swipe:{}
+    }));
+    this.say((t.name||'Item') + ' deleted');
+  };
+
+  openDept = () => this.setState({sheet:'dept', form:{name:''}, err:{}});
+  openRoom = () => this.setState({sheet:'room', form:{name:'', type:0}, err:{}});
+  openSection = () => this.setState({sheet:'section', form:{name:'', ct:0}, err:{}});
+  openTeacher = () => this.setState({sheet:'teacher', form:{name:'', dept:0, hours:'', cont:'', days:[1,1,1,1,1,1]}, err:{}});
+  openWorkload = () => this.setState({sheet:'workload', wlStep:0, form:{dept:0, std:0, sec:0, subj:'', teacher:0, room:0, lect:''}, err:{}});
+  openTeacherPick = () => this.setState({sheet:'list', candFor:null});
+  openFilter = () => this.setState({sheet:'list', candFor:'filter'});
+  openCands = (e) => this.setState({sheet:'list', candFor: Number(e.currentTarget.dataset.p)});
+  closeSheet = () => this.setState({sheet:null, err:{}});
+
+  setField = (e) => {
+    const k = e.currentTarget.dataset.k, v = e.target.value;
+    this.setState(s => ({form: Object.assign({}, s.form, {[k]:v}), err: Object.assign({}, s.err, {[k]:null})}));
+  };
+  focusField = (e) => this.setState({focus:e.currentTarget.dataset.k});
+  blurField = () => this.setState({focus:null});
+  cyclePick = (e) => {
+    const k = e.currentTarget.dataset.k;
+    const len = this.pickOptions(k).length;
+    this.setState(s => ({form: Object.assign({}, s.form, {[k]: ((Number(s.form[k])||0) + 1) % len}), err: Object.assign({}, s.err, {[k]:null})}));
+  };
+  toggleDay = (e) => {
+    const i = Number(e.currentTarget.dataset.i);
+    this.setState(s => {
+      const d = (s.form.days || [1,1,1,1,1,1]).slice();
+      d[i] = d[i] ? 0 : 1;
+      return {form: Object.assign({}, s.form, {days:d})};
+    });
+  };
+
+  pickOptions(k){
+    if(k==='type') return ROOM_TYPES;
+    if(k==='dept') return DEPTS.map(d=>d.name);
+    if(k==='std') return STANDARDS.map(g=>'Grade '+g);
+    if(k==='sec') return ['Section A','Section B','Section C'];
+    if(k==='teacher') return TEACHERS.map(t=>t.name);
+    if(k==='room') return ['Section default'].concat(ROOMS.map(r=>r.name));
+    if(k==='ct') return ['Unassigned'].concat(TEACHERS.map(t=>t.name));
+    return [''];
+  }
+
+  submitSheet = () => {
+    const k = this.state.sheet, f = this.state.form;
+    if(k==='dept' || k==='section'){
+      if(!f.name){ this.setState({err:{name:'Enter a name'}}); return; }
+      this.setState({sheet:null});
+      this.say(k==='dept' ? 'Department added' : ('Section ' + f.name + ' added'));
+      return;
+    }
+    if(k==='room'){
+      if(!f.name){ this.setState({err:{name:'Enter a room name'}}); return; }
+      this.setState(s => ({sheet:null, rooms: s.rooms.concat([{id:'r'+Date.now(), name:f.name, type: ROOM_TYPES[f.type||0] + ' · capacity 36', tag: ROOM_TYPES[f.type||0].slice(0,4).toUpperCase()}])}));
+      this.say('Room added');
+      return;
+    }
+    if(k==='teacher'){
+      const err = {};
+      if(!f.name) err.name = 'Enter the teacher\u2019s name';
+      const h = Number(f.hours);
+      if(!f.hours || h < 1 || h > 40) err.hours = 'Weekly hours must be 1\u201340';
+      if(Object.keys(err).length){ this.setState({err}); return; }
+      this.setState({sheet:null});
+      this.say(f.name + ' added');
+      return;
+    }
+    if(k==='workload'){
+      const step = this.state.wlStep;
+      if(step < 2){ this.setState({wlStep: step+1, err:{}}); return; }
+      const err = {};
+      if(!f.subj) err.subj = 'Pick or create a subject';
+      if(!f.lect || Number(f.lect) < 1) err.lect = 'Lectures per week is required';
+      if(Object.keys(err).length){ this.setState({err}); return; }
+      this.setState({sheet:null, wlStep:0});
+      this.say('Workload created');
+      return;
+    }
+    this.setState({sheet:null});
+  };
+
+  chooseListItem = (e) => {
+    const v = e.currentTarget.dataset.v;
+    const cf = this.state.candFor;
+    if(cf === 'filter'){ this.setState({sheet:null, sel: Number(v) || this.state.sel}); return; }
+    if(typeof cf === 'number'){
+      this.setState(s => ({sheet:null, picks: Object.assign({}, s.picks, {[cf]: v})}));
+      return;
+    }
+    this.setState({sheet:null});
+    this.say('Class teacher set to ' + v);
+  };
+
+  // ---- timetable
+  setView = (e) => this.setState({view: e.currentTarget.dataset.v, picked:null});
+  setDay = (e) => this.setState({day: Number(e.currentTarget.dataset.i), picked:null});
+  generate = () => {
+    if(this.state.tt === 'gen') return;
+    this.setState({tt:'gen', picked:null, genStep:'STEP 1/5 · READING WORKLOADS'});
+    this.later(()=>this.setState({genStep:'STEP 2/5 · TEACHER AVAILABILITY'}), 650);
+    this.later(()=>this.setState({genStep:'STEP 3/5 · ROOM ALLOCATION'}), 1300);
+    this.later(()=>this.setState({genStep:'STEP 5/5 · BALANCING LOAD'}), 1950);
+    this.later(()=>{ this.setState({tt:'full', grid:this.buildGrid()}); this.say('Timetable generated — 96% coverage'); }, 2600);
+  };
+  exportTap = () => { if(this.state.tt !== 'full'){ this.say('Generate a timetable first'); return; } this.say('Exporting Grade 8-A as PDF'); };
+  notifyTap = () => this.say('Coordinator notified');
+
+  cellDown = (e) => {
+    if(this.state.tt !== 'full') return;
+    const p = Number(e.currentTarget.dataset.p);
+    this.pressTimer = this.later(()=>{
+      if(this.isBreak(p) || this.grid()[p].parallel) return;
+      this.setState({picked:p});
+    }, 420);
+  };
+  cellUp = (e) => {
+    clearTimeout(this.pressTimer);
+    const p = Number(e.currentTarget.dataset.p);
+    const picked = this.state.picked;
+    if(picked === null || picked === p || this.isBreak(p)) return;
+    const reasons = this.conflicts(p);
+    if(reasons){ this.setState({picked:null, sheet:'conflict', conflict:{p, reasons}}); return; }
+    const g = (this.state.grid || this.grid()).map(r=>r);
+    const day = this.state.day;
+    const row = g[day].slice();
+    const tmp = row[p]; row[p] = row[picked]; row[picked] = tmp;
+    g[day] = row;
+    this.setState({grid:g, picked:null});
+    this.say('Moved to ' + DAYS[day] + ' period ' + this.pnum(p));
+  };
+  cancelDrag = () => this.setState({picked:null});
+
+  grid(){ return (this.state.grid || this.buildGrid())[this.state.day]; }
+  isBreak(p){ return p===3 || p===6; }
+  pnum(p){ return p < 3 ? p+1 : (p < 6 ? p : p-1); }
+  conflicts(p){
+    if(p === 1) return [
+      {color:'var(--bad)', title:'Teacher double-booked', body:'Mrs. S. Iyer already teaches Chemistry to 10-A in this period.'},
+      {color:'var(--warn)', title:'Room 204 occupied', body:'Booked by 9-C for Geography.'}
+    ];
+    if(p === 5) return [
+      {color:'var(--bad)', title:'Room clash', body:'Physics Lab 2 is running a practical for 11-A.'}
+    ];
+    return null;
+  }
+
+  // ---- proxy
+  setDate = (e) => this.setState({dateIdx: Number(e.currentTarget.dataset.i), proxyTeacher:null, assigned:{}, picks:{}});
+  pickAbsent = (e) => {
+    const n = e.currentTarget.dataset.n;
+    if(this.state.proxyTeacher === n){ this.setState({proxyTeacher:null}); return; }
+    this.setState({proxyTeacher:n, proxyLoading:true, assigned:{}, picks:{}});
+    this.later(()=>this.setState({proxyLoading:false}), 1250);
+  };
+  assign = (e) => {
+    const p = Number(e.currentTarget.dataset.p);
+    const who = this.state.picks[p];
+    if(!who){ this.say('Choose a substitute first'); return; }
+    this.setState({busy:p});
+    this.later(()=>{
+      this.setState(s => ({busy:null, assigned: Object.assign({}, s.assigned, {[p]:who})}));
+      this.say(who + ' assigned to period ' + p);
+    }, 950);
+  };
+  undoAssign = (e) => {
+    const p = Number(e.currentTarget.dataset.p);
+    this.setState(s => { const a = Object.assign({}, s.assigned); delete a[p]; return {assigned:a}; });
+  };
+
+  affectedFor(name){
+    if(name === 'Mrs. S. Iyer') return [
+      {p:2, slot:'PERIOD 2 · 9-B', subject:'Mathematics', room:'Room 204 · 9:30'},
+      {p:4, slot:'PERIOD 4 · 7-A', subject:'Mathematics', room:'Room 101 · 11:20'},
+      {p:6, slot:'PERIOD 6 · 11-C', subject:'Statistics', room:'Room 204 · 13:30', blocked:true}
+    ];
+    if(name === 'Mrs. P. Shah') return [
+      {p:1, slot:'PERIOD 1 · 10-A', subject:'Organic Chemistry', room:'Physics Lab 2 · 8:00'},
+      {p:3, slot:'PERIOD 3 · 10-B', subject:'Biology', room:'Physics Lab 2 · 10:15'}
+    ];
+    if(name === 'Ms. D. Nair') return [
+      {p:5, slot:'PERIOD 5 · 9-A', subject:'English Literature', room:'Room 101 · 12:05'}
+    ];
+    return [];
+  }
+
+  renderVals(){
+    const s = this.state;
+    const t = s.dark ? DARK : LIGHT;
+    const scr = s.screen;
+    const on = (b) => b ? t.acc : 'transparent';
+
+    // nav
+    const nav = {};
+    ['home','master','timetable','proxy'].forEach((k,i)=>{
+      const active = scr === k;
+      nav['n'+i+'bg'] = active ? (s.dark ? t.acc : t.chip) : 'transparent';
+      nav['n'+i+'fg'] = active ? '#ffffff' : t.low;
+      nav['n'+i+'on'] = active;
+    });
+
+    // master tabs
+    const tabW = 'calc((100% - 6px) / 4)', tabX = 'calc(' + s.tab + ' * 100%)';
+    const coverBars = [0,1,2,3,4,5].map(i => ({
+      grow: i===5 ? '.55' : '1',
+      bg: (s.tt === 'full' && i < 5) ? '#fff' : 'rgba(255,255,255,.3)'
+    }));
+    const tabColors = {};
+    for(let i=0;i<4;i++) tabColors['tabC'+i] = s.tab===i ? t.hi : t.low;
+
+    const depts = s.depts.map(d => ({id:d.id, name:d.name, meta:d.meta, abbr:d.name.slice(0,2).toUpperCase(), dx: s.swipe[d.id] || 0}));
+    const rooms = s.rooms.map(r => ({id:r.id, name:r.name, type:r.type, tag:r.tag, dx: s.swipe[r.id] || 0}));
+
+    const standards = STANDARDS.map(g => {
+      const active = s.sel === g;
+      return {grade:g, label:'Gr '+g, dept:STD_DEPT[g], bg: active ? t.acc : t.surface, sh: active ? '0 8px 18px -8px rgba(47,90,232,.7)' : t.sh1, fg: active ? '#ffffff' : t.hi, fg2: active ? 'rgba(255,255,255,.72)' : t.low};
+    });
+    const secList = (SECTIONS[s.sel] || []).map(n => {
+      const key = s.sel + '-' + n;
+      const ct = SEC_CT[key];
+      return {id:'sec-'+key, name:n, full:'Section '+key, ct: ct || 'Unassigned', ctColor: ct ? t.hi : t.low};
+    });
+
+    const q = s.query.trim().toLowerCase();
+    const teachers = TEACHERS.filter(x => !q || x.name.toLowerCase().indexOf(q) >= 0 || x.dept.toLowerCase().indexOf(q) >= 0)
+      .map(x => ({
+        name:x.name, initials:initials(x.name), hours:x.hours,
+        sub: x.dept + ' · max ' + x.cont + ' in a row',
+        days: x.days.map(d => ({c: d ? t.acc : t.hair}))
+      }));
+
+    const workloads = WORK.map(w => ({
+      subject:w.subject, lectures:w.lectures, tag:w.tag,
+      meta: w.teacher + ' · ' + w.sec + ' · ' + w.room,
+      tagBg: w.tag==='PARALLEL' ? t.warnBg : (w.tag==='CONSEC' ? t.accSub : t.sunken),
+      tagFg: w.tag==='PARALLEL' ? t.warnText : (w.tag==='CONSEC' ? t.accText : t.mid)
+    }));
+
+    // timetable
+    const row = (s.grid || this.buildGrid())[s.day];
+    const picked = s.picked;
+    const cells = row.map((c, p) => {
+      const br = this.isBreak(p);
+      const isPicked = picked === p;
+      const dragging = picked !== null;
+      const conf = dragging && !isPicked && !br ? this.conflicts(p) : null;
+      const valid = dragging && !isPicked && !br && !conf;
+      let bg = t.surface, shadow = t.sh1, titleFg = t.hi, subFg = t.mid, transform = 'none', opacity = '1', radius = '14px', pad = '13px 14px', pFg = t.low, rule = t.hair;
+      let title = c.s, sub = c.t + ' · ' + c.r, badge = null, cursor = 'default';
+      if(br){
+        bg = 'transparent'; shadow = 'inset 0 0 0 1px ' + t.hair; title = 'Break'; sub = p===3 ? 'Short break · 15 min' : 'Lunch · 40 min';
+        titleFg = t.low; subFg = t.low; pad = '10px 14px';
+      } else {
+        cursor = 'pointer';
+      }
+      if(isPicked){
+        bg = t.raised; shadow = '0 18px 36px -12px rgba(0,0,0,.4), 0 0 0 1.5px ' + t.acc;
+        transform = 'scale(1.035) rotate(-.8deg)'; radius = '16px'; pFg = t.accText;
+      } else if(valid){
+        shadow = 'inset 0 0 0 1.5px ' + t.ok; pFg = t.ok;
+        badge = React.createElement('div', {style:{display:'flex',alignItems:'center',gap:'5px',padding:'4px 9px',borderRadius:'999px',background:t.okBg,font:'600 10px "Instrument Sans", sans-serif',color:t.okText}}, 'Free');
+      } else if(conf){
+        shadow = 'inset 0 0 0 1.5px ' + t.bad; opacity = '.55'; pFg = t.bad;
+        badge = React.createElement('div', {style:{display:'flex',alignItems:'center',gap:'5px',padding:'4px 9px',borderRadius:'999px',background:t.badBg,font:'600 10px "Instrument Sans", sans-serif',color:t.badText}}, 'Blocked');
+      } else if(!br && c.parallel){
+        badge = React.createElement('div', {style:{padding:'4px 9px',borderRadius:'999px',background:t.warnBg,font:'600 10px "Instrument Sans", sans-serif',color:t.warnText}}, 'Elective');
+      }
+      const second = !br && c.parallel;
+      return {
+        p, plabel: br ? '—' : 'P'+this.pnum(p), time: br ? '' : TIMES[p],
+        title, sub, bg, shadow, transform, opacity, radius, pad, pFg, rule, titleFg, subFg, cursor, badge,
+        second, title2:'French (elective)', sub2:'Ms. D. Nair · Room 101'
+      };
+    });
+
+    const dayPills = DAYS.map((d,i) => ({i, label:d, bg: s.day===i ? (s.dark ? t.accSub : t.chip) : t.surface, fg: s.day===i ? (s.dark ? t.accText : '#ffffff') : t.low}));
+
+    // proxy
+    const dIdx = s.dateIdx;
+    const affectedRaw = s.proxyTeacher ? this.affectedFor(s.proxyTeacher) : [];
+    const affected = affectedRaw.map(a => {
+      const done = !!s.assigned[a.p];
+      const busy = s.busy === a.p;
+      const pick = s.picks[a.p];
+      return {
+        p:a.p, slot:a.slot, subject:a.subject, room:a.room,
+        blocked: !!a.blocked, assignable: !a.blocked && !done, done,
+        badge: a.blocked ? 'Blocked' : (done ? 'Assigned' : 'Pending'),
+        badgeBg: a.blocked ? t.badBg : (done ? t.okBg : t.warnBg),
+        badgeFg: a.blocked ? t.badText : (done ? t.okText : t.warnText),
+        cardBg: a.blocked ? t.surface : t.surface,
+        cardSh: a.blocked ? ('inset 0 0 0 1px ' + t.badBg + ', ' + t.sh1) : t.sh1,
+        pick: pick || 'Choose substitute', pickFg: pick ? t.hi : t.low,
+        btnLabel: busy ? 'Assigning' : 'Assign',
+        btnBg: pick ? t.acc : t.hair, btnFg: pick ? '#ffffff' : t.low, btnCur: pick ? 'pointer' : 'not-allowed',
+        busy, assignedTo: (s.assigned[a.p] || '') + ' · covering'
+      };
+    });
+    const remaining = affected.filter(a => !a.done && !a.blocked).length;
+
+    const absentPicks = TEACHERS.slice(0,4).map(x => {
+      const active = s.proxyTeacher === x.name;
+      return {name:x.name, short:x.name.replace(/^(Mrs\.|Mr\.|Ms\.)\s*/,''), dept:x.dept.slice(0,10).toUpperCase(), initials:initials(x.name),
+        bg: active ? t.acc : t.surface, sh: active ? '0 8px 18px -8px rgba(47,90,232,.7)' : t.sh1,
+        fg: active ? '#ffffff' : t.hi, fg2: active ? 'rgba(255,255,255,.7)' : t.low,
+        avBg: active ? 'rgba(255,255,255,.2)' : t.accSub, avFg: active ? '#ffffff' : t.accText};
+    });
+    const dates = DATES.map((d,i) => ({i, d:d.d, dow:d.dow, bg: dIdx===i ? (s.dark ? t.accSub : t.chip) : t.surface,
+      fg: dIdx===i ? (s.dark ? t.accText : '#ffffff') : t.hi, fg2: dIdx===i ? (s.dark ? t.accText : 'rgba(255,255,255,.65)') : t.low}));
+
+    // sheets
+    const sheet = s.sheet;
+    const err = s.err;
+    const field = (key, label, kind, extra) => {
+      const base = {key, label, isText: kind==='text', isPick: kind==='pick', isDays: kind==='days', error: err[key] || null,
+        value: s.form[key] === undefined ? '' : s.form[key], ph: (extra && extra.ph) || '',
+        bg: err[key] ? t.surface : t.fieldBg,
+        ring: err[key] ? ('0 0 0 1.5px ' + t.bad) : (s.focus===key ? ('0 0 0 2px ' + t.acc + ', 0 0 0 5px rgba(47,90,232,.14)') : 'none'),
+        fg: t.hi};
+      if(kind==='pick'){
+        const opts = this.pickOptions(key);
+        const idx = Number(s.form[key]) || 0;
+        base.display = opts[idx];
+        base.fg = idx === 0 && (key==='room' || key==='ct') ? t.low : t.hi;
+      }
+      if(kind==='days'){
+        base.days = ['M','T','W','T','F','S'].map((l,i) => {
+          const active = (s.form.days || [1,1,1,1,1,1])[i];
+          return {i, l, bg: active ? t.acc : t.fieldBg, fg: active ? '#ffffff' : t.low};
+        });
+      }
+      return base;
+    };
+
+    let fields = [], sheetTitle = '', sheetSub = '', submitLabel = 'Save', hasSteps = false, stepLabel = '';
+    if(sheet==='dept'){ sheetTitle='New department'; sheetSub='Departments group standards and teachers.'; fields=[field('name','DEPARTMENT NAME','text',{ph:'e.g. Mathematics'})]; submitLabel='Add department'; }
+    if(sheet==='room'){ sheetTitle='New room'; sheetSub='Rooms are the physical spaces the solver books.'; fields=[field('name','ROOM NAME','text',{ph:'e.g. Room 305'}), field('type','ROOM TYPE','pick')]; submitLabel='Add room'; }
+    if(sheet==='section'){ sheetTitle='New section'; sheetSub='Grade ' + s.sel + ' · a section is one class group.'; fields=[field('name','SECTION NAME','text',{ph:'A'}), field('ct','CLASS TEACHER (OPTIONAL)','pick')]; submitLabel='Add section'; }
+    if(sheet==='teacher'){ sheetTitle='New teacher'; sheetSub='Availability drives what the solver can place.'; fields=[field('name','FULL NAME','text',{ph:'e.g. Mrs. R. Menon'}), field('dept','DEPARTMENT','pick'), field('hours','MAX WEEKLY HOURS','text',{ph:'24'}), field('cont','MAX CONTINUOUS PERIODS','text',{ph:'3'}), field('days','AVAILABLE DAYS','days')]; submitLabel='Add teacher'; }
+    if(sheet==='workload'){
+      hasSteps = true;
+      const st = s.wlStep;
+      sheetTitle = 'New workload';
+      if(st===0){ sheetSub='Where does this lecture belong?'; fields=[field('dept','DEPARTMENT','pick'), field('std','STANDARD','pick'), field('sec','SECTION','pick')]; submitLabel='Next — subject'; stepLabel='1 / 3'; }
+      if(st===1){ sheetSub='What is being taught, and by whom?'; fields=[field('subj','SUBJECT','text',{ph:'e.g. Algebra II'}), field('teacher','TEACHER','pick')]; submitLabel='Next — schedule'; stepLabel='2 / 3'; }
+      if(st===2){ sheetSub='How often, and where?'; fields=[field('room','ROOM (OPTIONAL)','pick'), field('lect','LECTURES PER WEEK','text',{ph:'5'})]; submitLabel='Create workload'; stepLabel='3 / 3'; }
+    }
+
+    let listItems = [], listTitle = '', listSub = '';
+    if(sheet==='list'){
+      if(s.candFor === 'filter'){
+        listTitle = 'Choose a class'; listSub = 'Standard and section for Class view.';
+        listItems = STANDARDS.slice(0,5).map(g => ({value:String(g), label:'Grade ' + g + ' — Section A', meta: STD_DEPT[g], initials:String(g),
+          bg: s.sel===g ? t.accSub : t.fieldBg, sh:'none', avBg: t.surface, avFg: t.accText, load:'3 sec', loadBg:t.sunken, loadFg:t.mid}));
+      } else if(typeof s.candFor === 'number'){
+        listTitle = 'Free this period'; listSub = 'Weekly load shown so you can pick a lighter timetable.';
+        listItems = CANDS.map(c => ({value:c.name, label:c.name, meta:c.dept, initials:initials(c.name),
+          bg: t.fieldBg, sh:'none', avBg: t.surface, avFg: t.accText,
+          load: c.load + '/wk', loadBg: c.load > 22 ? t.warnBg : t.okBg, loadFg: c.load > 22 ? t.warnText : t.okText}));
+      } else {
+        listTitle = 'Class teacher'; listSub = 'Assign the teacher who owns this section.';
+        listItems = TEACHERS.map(c => ({value:c.name, label:c.name, meta:c.dept, initials:initials(c.name),
+          bg: t.fieldBg, sh:'none', avBg: t.surface, avFg: t.accText,
+          load: c.hours + '/wk', loadBg: c.hours > 22 ? t.warnBg : t.okBg, loadFg: c.hours > 22 ? t.warnText : t.okText}));
+      }
+    }
+
+    const del = s.delTarget || {};
+    const delWarn = del.kind==='department'
+      ? 'Standards, sections and workloads linked to this department will lose their grouping. The timetable will need regenerating.'
+      : del.kind==='section'
+        ? 'The section\u2019s 28 scheduled lectures and its class-teacher assignment will be removed.'
+        : 'Any lecture currently booked into this room falls back to the section default.';
+
+    const ttFull = s.tt === 'full';
+
+    return Object.assign({}, nav, tabColors, {
+      // theme
+      themeLabel: s.dark ? 'Light theme' : 'Dark theme',
+      splashBg: s.dark ? 'radial-gradient(120% 90% at 50% 18%,#1a2140 0%,#101527 44%,#080a12 100%)' : 'radial-gradient(120% 90% at 50% 18%,#ffffff 0%,#eef2fb 46%,#dfe6f7 100%)',
+      toastAct: s.dark ? t.accText : '#6e8cff',
+      toggleTheme: this.toggleTheme, replay: this.replay, resetTT: this.resetTT,
+
+      // routing
+      isSplash: scr==='splash', isHome: scr==='home', isMaster: scr==='master', isTimetable: scr==='timetable', isProxy: scr==='proxy',
+      showNav: scr!=='splash', showBadge: scr!=='proxy',
+      goHome: this.goHome, goMaster: this.goMaster, goTimetable: this.goTimetable, goProxy: this.goProxy,
+      goTeachers: this.goTeachers, goStandards: this.goStandards,
+
+      // home
+      homeLoading: s.homeLoading, homeReady: !s.homeLoading,
+      coverage: ttFull ? 96 : 0, coverText: ttFull ? '1 042 of 1 088 slots filled' : 'No timetable generated yet',
+      genLabel: ttFull ? 'Generated 2d ago' : 'Not generated',
+      teacherCount: TEACHERS.length * 8, sectionCount: 21, standardCount: 12,
+      pendingCount: 3, pendingLine: 'P2 Gr 9-B · P4 Gr 7-A · P6 Gr 11-C',
+
+      // master
+      tabW, tabX, tabRooms: s.tab===0, tabClasses: s.tab===1, tabTeachers: s.tab===2, tabWork: s.tab===3,
+      setTab: this.setTab, depts, rooms, deptCount: depts.length, roomCount: rooms.length,
+      swipeDown: this.swipeDown, swipeMove: this.swipeMove, swipeUp: this.swipeUp, askDelete: this.askDelete,
+      openDept: this.openDept, openRoom: this.openRoom, openSection: this.openSection, openTeacher: this.openTeacher, openWorkload: this.openWorkload,
+      standards, selectStandard: this.selectStandard, selLabel: 'GRADE ' + s.sel, sections: secList, noSections: secList.length===0,
+      openTeacherPick: this.openTeacherPick,
+      teachers, noTeachers: teachers.length===0, query: s.query, setQuery: this.setQuery, clearQuery: this.clearQuery,
+      workloads, workCount: WORK.length,
+
+      // timetable
+      ttSub: ttFull ? 'GRADE 8 · SECTION A · ' + DAYS[s.day] : 'NO SCHEDULE YET',
+      ttEmpty: s.tt==='empty', ttGen: s.tt==='gen', ttFull,
+      genStep: s.genStep, genBg: s.tt==='gen' ? '#2444c4' : t.acc,
+      genLabelBtn: s.tt==='gen' ? 'Generating…' : (ttFull ? 'Regenerate timetable' : 'Generate timetable'),
+      generate: this.generate, exportTap: this.exportTap, notifyTap: this.notifyTap,
+      exportBg: ttFull ? t.surface : t.sunken, exportFg: ttFull ? t.hi : t.low,
+      coverBars,
+      viewW: 'calc((100% - 6px) / 2)', viewX: s.view==='class' ? 'calc(0 * 100%)' : 'calc(1 * 100%)', viewC0: s.view==='class' ? t.hi : t.low, viewC1: s.view==='teacher' ? t.hi : t.low,
+      setView: this.setView, openFilter: this.openFilter,
+      filterLabel: s.view==='class' ? ('Grade ' + s.sel + ' · Section A') : 'Mrs. S. Iyer',
+      dayPills, setDay: this.setDay, cells,
+      cellDown: this.cellDown, cellUp: this.cellUp, cancelDrag: this.cancelDrag,
+      dragging: picked !== null, dragName: picked !== null ? row[picked].s : '',
+      skelRows: [0,1,2,3,4,5,6].map(i => ({d: (i*0.09).toFixed(2) + 's'})),
+
+      // proxy
+      dates, setDate: this.setDate, dateLong: DATES[dIdx].long,
+      absentPicks, pickAbsent: this.pickAbsent,
+      proxyTeacher: s.proxyTeacher || '',
+      proxyIdle: !s.proxyTeacher,
+      proxyLoading: !!s.proxyTeacher && s.proxyLoading,
+      proxyNone: !!s.proxyTeacher && !s.proxyLoading && affected.length===0,
+      proxyReady: !!s.proxyTeacher && !s.proxyLoading && affected.length>0,
+      affected, affectedLabel: affected.length + ' AFFECTED PERIODS',
+      remainLabel: remaining===0 ? 'All covered' : remaining + ' to cover',
+      openCands: this.openCands, assign: this.assign, undoAssign: this.undoAssign,
+
+      // sheets
+      sheetOpen: !!sheet,
+      sheetForm: sheet==='dept' || sheet==='room' || sheet==='section' || sheet==='teacher' || sheet==='workload',
+      sheetConfirm: sheet==='confirm', sheetConflict: sheet==='conflict', sheetList: sheet==='list',
+      sheetTitle: sheet==='list' ? listTitle : sheetTitle,
+      sheetSub: sheet==='list' ? listSub : sheetSub,
+      fields, submitLabel, hasSteps, stepLabel,
+      st1: t.acc, st2: s.wlStep>=1 ? t.acc : t.hair, st3: s.wlStep>=2 ? t.acc : t.hair,
+      setField: this.setField, focusField: this.focusField, blurField: this.blurField,
+      cyclePick: this.cyclePick, toggleDay: this.toggleDay, submitSheet: this.submitSheet, closeSheet: this.closeSheet,
+      delName: del.name || '', delKind: del.kind ? (del.kind.charAt(0).toUpperCase() + del.kind.slice(1)) : '', delWarn,
+      confirmDelete: this.confirmDelete,
+      conflictSlot: s.conflict ? (DAYS[s.day] + ' · Period ' + this.pnum(s.conflict.p)) : '',
+      conflictReasons: s.conflict ? s.conflict.reasons : [],
+      listItems, chooseListItem: this.chooseListItem,
+
+      toast: s.toast, hideToast: this.hideToast
+    });
+  }
+}
+
+</script>
+</body>
+</html>
