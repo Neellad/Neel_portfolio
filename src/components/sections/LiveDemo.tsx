@@ -11,12 +11,13 @@ export default function LiveDemo() {
         />
 
         <div className="flex flex-col items-center gap-4">
-          <div className="overflow-hidden rounded-3xl border border-border bg-surface shadow-2xl">
+          <div className="overflow-hidden rounded-3xl border border-border shadow-2xl">
             <iframe
               src="/demos/schoolgrid/index.html"
               title="SchoolGrid interactive prototype"
-              width={430}
-              height={900}
+              width={460}
+              height={980}
+              scrolling="no"
               className="block max-w-full"
               style={{ border: "none" }}
               loading="lazy"
