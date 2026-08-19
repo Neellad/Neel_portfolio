@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { profile } from "@/data/resume";
 
@@ -13,7 +14,16 @@ export default function Hero() {
       />
 
       <div className="mx-auto max-w-4xl text-center">
-        <p className="font-mono text-sm uppercase tracking-[0.25em] text-accent">
+        <Image
+          src="/images/neel-lad.jpg"
+          alt={profile.name}
+          width={144}
+          height={144}
+          priority
+          className="mx-auto h-36 w-36 rounded-full border-2 border-accent/40 object-cover shadow-lg"
+        />
+
+        <p className="mt-6 font-mono text-sm uppercase tracking-[0.25em] text-accent">
           {profile.title}
         </p>
 
