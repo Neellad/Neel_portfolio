@@ -57,9 +57,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
+      <body className="flex min-h-full flex-col bg-background font-sans text-foreground antialiased selection:bg-accent">
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main className="mx-auto w-full max-w-5xl flex-1 px-5 pt-24">{children}</main>
         <Footer />
       </body>
     </html>
