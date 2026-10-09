@@ -1,7 +1,7 @@
 export const profile = {
   name: "Neel Lad",
-  title: "High-Performing Flutter Developer",
-  location: "Gujarat, India",
+  title: "Software Development Engineer (SDE) | Full-Stack & Mobile",
+  location: "Ahmedabad, Gujarat, India",
   phone: "+91 9023429387",
   email: "neeludaylad1309@gmail.com",
   linkedin: "https://www.linkedin.com/in/neel-lad-b8ba3a1b9/",
@@ -10,9 +10,9 @@ export const profile = {
   githubHandle: "Neellad",
   resumeUrl: "/Neel-Lad-Resume.pdf",
   summary:
-    "Flutter Developer (1+ year in the role; 2.5+ years total software experience) delivering production mobile apps and full-stack Next.js/MongoDB admin systems across FinTech, EdTech, and Enterprise ERP. Shipped 10+ Flutter apps at a 99.9% crash-free rate and authored 3 reusable SDK packages reused across 5+ production apps. Core expertise in Dart, Flutter, Clean Architecture, and GetX/BLoC.",
+    "Software Development Engineer (SDE) with 2.5+ years of experience building production software across mobile, full-stack web, and conversational AI for EdTech, FinTech, e-commerce, and Enterprise ERP. Shipped 10+ production apps (Flutter and Next.js/MongoDB) at a 99.9% crash-free rate, authored 3 reusable SDK packages used across 5+ apps, and built AI chatbots with LLM streaming, Amazon Lex, and IBM Watson.",
   highlights: [
-    { label: "Total Software Experience", value: "2.5+ yrs" },
+    { label: "Years of Experience", value: "2.5+" },
     { label: "Production Apps Shipped", value: "10+" },
     { label: "Crash-Free Rate", value: "99.9%" },
     { label: "SDK Packages Published", value: "3" },
@@ -26,28 +26,40 @@ export type SkillCategory = {
 
 export const skillCategories: SkillCategory[] = [
   {
-    title: "Languages & Frameworks",
-    skills: ["Flutter (core)", "Dart (core)", "Next.js (applied)", "JavaScript/TypeScript (applied)"],
+    title: "Languages",
+    skills: ["Dart", "JavaScript", "TypeScript"],
   },
   {
-    title: "Architecture & State Management",
-    skills: ["Clean Architecture", "BLoC", "GetX", "MVVM", "Provider"],
+    title: "Mobile",
+    skills: ["Flutter", "Android", "iOS", "Clean Architecture", "BLoC", "GetX", "Provider", "MVVM"],
   },
   {
-    title: "Backend, Cloud & AI",
+    title: "Backend & Web",
     skills: [
-      "Firebase",
+      "Next.js",
+      "Node.js",
+      "REST APIs",
+      "SSE",
+      "Socket.IO",
       "MongoDB",
       "Supabase",
-      "Socket.IO",
-      "IBM Watson",
-      "Amazon Lex",
-      "OpenAI APIs",
+      "Firebase (Auth, Firestore, Storage, Crashlytics, FCM)",
     ],
   },
   {
-    title: "Tools & Methodologies",
-    skills: ["Agile/Scrum", "Git/GitHub", "Jira", "CI/CD", "Role-Based ACL"],
+    title: "AI & Chatbots",
+    skills: ["OpenAI APIs (GPT-4o Mini)", "Amazon Lex", "IBM Watson", "Speech-to-Text"],
+  },
+  {
+    title: "Tools & Practices",
+    skills: [
+      "Git/GitHub",
+      "Jira",
+      "Agile/Scrum",
+      "RBAC/ACL",
+      "Multi-flavor Builds",
+      "App Store & Play Store Releases",
+    ],
   },
 ];
 
@@ -60,19 +72,19 @@ export type ExperienceItem = {
 
 export const experience: ExperienceItem[] = [
   {
-    company: "Prepseed",
-    role: "Flutter Developer",
+    company: "MarksEasy Preparation Pvt. Ltd. (Prepseed)",
+    role: "Software Development Engineer (SDE)",
     period: "July 2025 – Present",
     points: [
-      "Shipped 10+ production apps spanning Flutter and Next.js/MongoDB across childcare/EdTech franchise admin, NGO field-operations, and real-estate lead-management domains, at a 99.9% crash-free rate.",
-      "Authored and published 3 reusable Flutter SDK packages (AI chatbot with SSE streaming & speech-to-text, real-time chat, leads/CRM) consumed across 5+ production apps, cutting redundant development.",
-      "Built a Flutter field-operations CRM with role-based ACL, home-visit tracking, and dev/prod flavor release pipelines.",
-      "Programmed high-availability features serving 1,000+ active users, including secure payment gateways (Razorpay), RBAC/ACL, and live location tracking; directed full-cycle Play Store/App Store deployments.",
+      "Shipped 10+ production applications across Flutter (iOS/Android) and Next.js/MongoDB for EdTech franchise admin, NGO field operations, and real-estate lead management, maintaining a 99.9% crash-free rate.",
+      "Designed and published 3 reusable Flutter SDK packages (AI chatbot with SSE streaming & speech-to-text, real-time chat, leads/CRM) used across 5+ production apps, cutting duplicate development.",
+      "Built a field-operations CRM with role-based access control (RBAC/ACL), home-visit tracking, and live location tracking.",
+      "Integrated secure payments (Razorpay) and REST APIs for features serving 1,000+ active users; configured dev/prod flavor builds and owned full-cycle App Store/Play Store deployments.",
     ],
   },
   {
     company: "Streebo",
-    role: "Associate Technical Consultant",
+    role: "Associate Technical Consultant (Conversational AI)",
     period: "June 2024 – July 2025",
     points: [
       "Implemented conversational AI solutions using GPT-4o Mini web data pipelines, training Amazon Lex and IBM Watson models to improve intent-matching accuracy by 35%.",

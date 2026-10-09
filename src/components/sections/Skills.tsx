@@ -4,11 +4,18 @@ import { skillCategories } from "@/data/resume";
 const chip =
   "font-mono text-[11.5px] text-muted bg-surface-hover rounded-md px-2 py-1";
 
-const colSpan = ["md:col-span-5", "md:col-span-7", "md:col-span-7", "md:col-span-5"];
+const colSpan = [
+  "md:col-span-4",
+  "md:col-span-8",
+  "md:col-span-7",
+  "md:col-span-5",
+  "md:col-span-12",
+];
 const dot = [
   <span key="a" className="h-[5px] w-[5px] rounded-full bg-accent" />,
   null,
   <span key="c" className="h-[5px] w-[5px] rounded-full bg-accent-2" />,
+  null,
   null,
 ];
 

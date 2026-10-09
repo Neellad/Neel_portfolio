@@ -23,8 +23,12 @@ export const metadata: Metadata = {
   description: profile.summary,
   keywords: [
     "Neel Lad",
+    "Software Development Engineer",
+    "SDE",
+    "Full-Stack Developer",
     "Flutter Developer",
     "Mobile App Developer",
+    "Next.js",
     "Dart",
     "Clean Architecture",
     "AI Chatbot Developer",
