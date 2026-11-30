@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SchoolGrid interactive prototype</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -12,13 +13,36 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#20232a;font-family:'Instrument Sans',system-ui,sans-serif;
+body{margin:0;background:radial-gradient(ellipse at 50% 30%,#2d3748,#13161e 70%);font-family:'Instrument Sans',system-ui,sans-serif;
 --bg:#f5f6f9;--surface:#ffffff;--raised:#ffffff;--sunken:#eceff5;--hi:#10141c;--mid:#5a6478;--low:#8a93a6;--hair:#e3e7ee;
 --acc:#2f5ae8;--accText:#2444c4;--accSub:#e8eeff;--ok:#0e9f6e;--okBg:#e6f7f0;--okText:#08704e;
 --warn:#c2740a;--warnBg:#fef3e2;--warnText:#93570a;--bad:#d92d20;--badBg:#fdecea;--badText:#b42318;
 --sh1:0 1px 2px rgba(16,20,28,.06);--sh2:0 2px 4px -1px rgba(16,20,28,.05),0 8px 20px -8px rgba(16,20,28,.1);
 --sh3:0 -12px 34px -8px rgba(16,20,28,.32);--skA:#e6e9f0;--skB:#f4f6fa;--navBg:rgba(255,255,255,.86);
 --chip:#10141c;--chipT:#ffffff;--scrim:rgba(16,20,28,.44);--fieldBg:#f2f4f8}
+.demo-shell{--demo-chrome:110px;min-height:100dvh;display:grid;place-items:center;padding:16px;box-sizing:border-box}
+@media (max-width:360px){.demo-shell{--demo-chrome:124px}}
+.demo-layout{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(100%,420px);min-width:0}
+.demo-device{position:relative;box-sizing:border-box;width:min(100%,410px);padding:9px;border:1px solid #777e8b;border-radius:55px;
+  background:linear-gradient(135deg,#d1d5dc 0%,#626976 16%,#1b2029 48%,#090c12 78%,#818896 100%);
+  box-shadow:inset 0 0 0 2px #292f3a,0 2px 0 2px #0d1017,0 18px 38px -15px #000b}
+.demo-device::before,.demo-device::after{content:"";position:absolute;top:23%;width:4px;border-radius:3px;background:linear-gradient(#9096a2,#333946);pointer-events:none}
+.demo-device::before{left:-4px;height:54px}
+.demo-device::after{right:-4px;top:27%;height:66px}
+.demo-phone{position:relative;overflow:hidden;width:100%;height:clamp(420px,calc(100dvh - 110px),844px);border-radius:45px;background:var(--bg);transition:background .28s ease}
+.demo-phone::after{content:"";position:absolute;z-index:8;top:10px;left:50%;width:88px;height:21px;transform:translateX(-50%);border-radius:999px;pointer-events:none;
+  background:radial-gradient(circle at 82% 50%,#25405b 0 2px,#131c29 3px,transparent 5px),#090c12}
+.demo-phone div[style*="overflow-y:auto"]{scrollbar-width:thin;scrollbar-color:var(--hair) transparent}
+.demo-controls{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%}
+.demo-controls button{border:1px solid #485061;border-radius:999px;padding:7px 9px;background:#272d39;color:#f0f2f6;font:600 12px 'Instrument Sans',sans-serif;cursor:pointer}
+.demo-controls button:hover{background:#353e50}
+.demo-controls button:focus-visible{outline:2px solid #a3baff;outline-offset:2px}
+@supports (zoom: calc(1px / 1px)) {
+  .demo-device{width:410px;zoom:min(1,calc((100dvh - var(--demo-chrome)) / 864px),calc((100vw - 36px) / 410px))}
+  .demo-phone{height:844px}
+}
+.demo-nav button{border:0;color:inherit}
+.demo-nav button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 a{color:var(--accText);text-decoration:none}a:hover{color:var(--acc)}
 @keyframes shim{0%{background-position:-340px 0}100%{background-position:340px 0}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -31,11 +55,12 @@ a{color:var(--accText);text-decoration:none}a:hover{color:var(--acc)}
 </style>
 </helmet>
 
-<div style="min-height:100vh;display:flex;align-items:flex-start;justify-content:center;gap:34px;padding:38px 24px 60px;box-sizing:border-box">
+<div class="demo-shell">
 
-<div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+<div class="demo-layout">
 
-<div style="width:390px;height:844px;position:relative;overflow:hidden;border-radius:46px;background:var(--bg);box-shadow:0 0 0 9px #101319,0 0 0 10px #33373f,0 40px 80px -30px rgba(0,0,0,.8);transition:background .28s ease">
+<div class="demo-device">
+<div class="demo-phone">
 
 <sc-if value="{{ isSplash }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--splashBg);animation:fadeIn .3s ease">
@@ -425,10 +450,10 @@ a{color:var(--accText);text-decoration:none}a:hover{color:var(--acc)}
   </sc-if>
 
   <div style="position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(180deg,transparent,var(--bg) 46%);pointer-events:none"></div>
-  <div onClick="{{ generate }}" style="position:absolute;left:20px;right:20px;bottom:104px;padding:15px;border-radius:999px;background:{{ genBg }};box-shadow:0 10px 24px -10px rgba(47,90,232,.75);display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;transition:transform .12s ease" style-active="transform:scale(.98)">
+  <button type="button" onClick="{{ generate }}" style="border:0;position:absolute;left:20px;right:20px;bottom:104px;padding:15px;border-radius:999px;background:{{ genBg }};box-shadow:0 10px 24px -10px rgba(47,90,232,.75);display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;transition:transform .12s ease" style-active="transform:scale(.98)">
     <sc-if value="{{ ttGen }}" hint-placeholder-val="{{ false }}"><span style="width:13px;height:13px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .8s linear infinite"></span></sc-if>
     <span style="font:600 14.5px 'Instrument Sans',sans-serif;color:#fff">{{ genLabelBtn }}</span>
-  </div>
+  </button>
 </div>
 </sc-if>
 
@@ -553,25 +578,25 @@ a{color:var(--accText);text-decoration:none}a:hover{color:var(--acc)}
 </sc-if>
 
 <sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
-<div style="position:absolute;left:50%;transform:translateX(-50%);bottom:26px;padding:6px;border-radius:999px;background:var(--navBg);backdrop-filter:blur(16px);box-shadow:0 12px 30px -8px rgba(16,20,28,.3),inset 0 1px 0 rgba(255,255,255,.06);display:flex;gap:2px;align-items:center;z-index:3">
-  <div onClick="{{ goHome }}" style="display:flex;align-items:center;gap:7px;padding:11px 15px;border-radius:999px;background:{{ n0bg }};cursor:pointer;transition:all .26s cubic-bezier(.2,.9,.2,1)">
+<nav class="demo-nav" aria-label="SchoolGrid" style="position:absolute;left:50%;transform:translateX(-50%);bottom:26px;padding:6px;border-radius:999px;background:var(--navBg);backdrop-filter:blur(16px);box-shadow:0 12px 30px -8px rgba(16,20,28,.3),inset 0 1px 0 rgba(255,255,255,.06);display:flex;gap:2px;align-items:center;z-index:3">
+  <button type="button" aria-label="Home" onClick="{{ goHome }}" style="display:flex;align-items:center;gap:7px;padding:11px 15px;border-radius:999px;background:{{ n0bg }};cursor:pointer;transition:all .26s cubic-bezier(.2,.9,.2,1)">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{ n0fg }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20H4z"/></svg>
     <sc-if value="{{ n0on }}" hint-placeholder-val="{{ true }}"><span style="font:600 12.5px 'Instrument Sans',sans-serif;color:{{ n0fg }};white-space:nowrap">Home</span></sc-if>
-  </div>
-  <div onClick="{{ goMaster }}" style="display:flex;align-items:center;gap:7px;padding:11px 15px;border-radius:999px;background:{{ n1bg }};cursor:pointer;transition:all .26s cubic-bezier(.2,.9,.2,1)">
+  </button>
+  <button type="button" aria-label="Master data" onClick="{{ goMaster }}" style="display:flex;align-items:center;gap:7px;padding:11px 15px;border-radius:999px;background:{{ n1bg }};cursor:pointer;transition:all .26s cubic-bezier(.2,.9,.2,1)">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{ n1fg }}" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
     <sc-if value="{{ n1on }}" hint-placeholder-val="{{ false }}"><span style="font:600 12.5px 'Instrument Sans',sans-serif;color:{{ n1fg }};white-space:nowrap">Data</span></sc-if>
-  </div>
-  <div onClick="{{ goTimetable }}" style="display:flex;align-items:center;gap:7px;padding:11px 15px;border-radius:999px;background:{{ n2bg }};cursor:pointer;transition:all .26s cubic-bezier(.2,.9,.2,1)">
+  </button>
+  <button type="button" aria-label="Timetable" onClick="{{ goTimetable }}" style="display:flex;align-items:center;gap:7px;padding:11px 15px;border-radius:999px;background:{{ n2bg }};cursor:pointer;transition:all .26s cubic-bezier(.2,.9,.2,1)">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{ n2fg }}" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/></svg>
     <sc-if value="{{ n2on }}" hint-placeholder-val="{{ false }}"><span style="font:600 12.5px 'Instrument Sans',sans-serif;color:{{ n2fg }};white-space:nowrap">Grid</span></sc-if>
-  </div>
-  <div onClick="{{ goProxy }}" style="position:relative;display:flex;align-items:center;gap:7px;padding:11px 15px;border-radius:999px;background:{{ n3bg }};cursor:pointer;transition:all .26s cubic-bezier(.2,.9,.2,1)">
+  </button>
+  <button type="button" aria-label="Proxy cover" onClick="{{ goProxy }}" style="position:relative;display:flex;align-items:center;gap:7px;padding:11px 15px;border-radius:999px;background:{{ n3bg }};cursor:pointer;transition:all .26s cubic-bezier(.2,.9,.2,1)">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{ n3fg }}" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/></svg>
     <sc-if value="{{ n3on }}" hint-placeholder-val="{{ false }}"><span style="font:600 12.5px 'Instrument Sans',sans-serif;color:{{ n3fg }};white-space:nowrap">Proxy</span></sc-if>
     <sc-if value="{{ showBadge }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;top:7px;right:11px;width:8px;height:8px;border-radius:999px;background:var(--warn);box-shadow:0 0 0 2px var(--navBg)"></span></sc-if>
-  </div>
-</div>
+  </button>
+</nav>
 </sc-if>
 
 <sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
@@ -719,10 +744,12 @@ a{color:var(--accText);text-decoration:none}a:hover{color:var(--acc)}
 
 </div>
 
-<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;width:390px">
-  <div onClick="{{ toggleTheme }}" style="padding:9px 15px;border-radius:999px;background:#2c303a;font:600 11.5px 'Instrument Sans',sans-serif;color:#dfe3ea;cursor:pointer">{{ themeLabel }}</div>
-  <div onClick="{{ replay }}" style="padding:9px 15px;border-radius:999px;background:#2c303a;font:600 11.5px 'Instrument Sans',sans-serif;color:#dfe3ea;cursor:pointer">Replay splash</div>
-  <div onClick="{{ resetTT }}" style="padding:9px 15px;border-radius:999px;background:#2c303a;font:600 11.5px 'Instrument Sans',sans-serif;color:#dfe3ea;cursor:pointer">Reset timetable</div>
+</div>
+
+<div class="demo-controls">
+  <button type="button" onClick="{{ toggleTheme }}">{{ themeLabel }}</button>
+  <button type="button" onClick="{{ replay }}">Replay splash</button>
+  <button type="button" onClick="{{ resetTT }}">Reset timetable</button>
 </div>
 
 </div>

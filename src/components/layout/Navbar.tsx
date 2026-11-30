@@ -54,7 +54,7 @@ export default function Navbar() {
             aria-label="Toggle menu"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="flex h-8 w-8 flex-none flex-col items-center justify-center gap-1.5 md:hidden"
+            className="flex h-11 w-11 flex-none flex-col items-center justify-center gap-1.5 md:hidden"
           >
             <span
               className={`block h-px w-4 bg-foreground transition-transform ${
@@ -91,7 +91,7 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 className="block rounded-xl px-3 py-2.5 text-sm text-muted transition-colors hover:bg-surface hover:text-foreground"
               >
-                Download Resume
+                Download Resume (PDF)
               </a>
             </li>
             <li>

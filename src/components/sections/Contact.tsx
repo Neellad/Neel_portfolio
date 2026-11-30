@@ -8,13 +8,13 @@ const links = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="scroll-mt-24 pt-16">
+    <section id="contact" className="scroll-mt-24 pt-20">
       <div className="flex flex-wrap items-end justify-between gap-7 border-t border-border pb-10 pt-7">
         <div className="flex max-w-[380px] flex-col gap-2">
-          <div className="text-lg font-semibold tracking-tight text-foreground">
-            Let&apos;s build something stable.
-          </div>
-          <p className="text-[13px] leading-relaxed text-muted">
+          <h2 className="text-3xl font-semibold tracking-tight text-foreground">
+            Contact
+          </h2>
+          <p className="text-base leading-relaxed text-muted">
             Open to new opportunities, collaborations, and interesting problems.
           </p>
         </div>

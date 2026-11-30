@@ -1,18 +1,7 @@
-export default function SectionHeading({
-  title,
-  index,
-}: {
-  title: string;
-  index: string;
-}) {
+﻿export default function SectionHeading({ title }: { title: string }) {
   return (
-    <div className="mb-4 flex items-baseline justify-between gap-4 border-b border-border pb-3.5">
-      <h2 className="text-base font-semibold tracking-tight text-foreground">
-        {title}
-      </h2>
-      <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
-        {index}
-      </span>
-    </div>
+    <h2 className="mb-6 border-b border-border pb-4 text-3xl font-semibold tracking-tight">
+      {title}
+    </h2>
   );
 }

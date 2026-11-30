@@ -26,7 +26,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label="Toggle color theme"
-      className="flex h-8 w-8 flex-none items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-foreground"
+      className="flex h-11 w-11 flex-none items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-foreground"
     >
       {isLight ? (
         <svg

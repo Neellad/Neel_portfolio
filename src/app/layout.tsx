@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
+    <html suppressHydrationWarning
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
@@ -62,8 +62,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground antialiased selection:bg-accent">
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <Navbar />
-        <main className="mx-auto w-full max-w-5xl flex-1 px-5 pt-24">{children}</main>
+        <main id="main-content" className="mx-auto w-full max-w-6xl flex-1 px-4 pt-26 sm:px-8">{children}</main>
         <Footer />
       </body>
     </html>

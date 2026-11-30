@@ -131,7 +131,7 @@
 %-----------PROFESSIONAL SUMMARY-----------
 \section{PROFESSIONAL SUMMARY}
 \vspace{1pt}
-Flutter Developer (1+ year in the role; 2.5+ years total software experience) delivering production mobile apps and full-stack Next.js/MongoDB admin systems across FinTech, EdTech, and Enterprise ERP. Shipped 10+ Flutter apps at a 99.9\% crash-free rate and authored 3 reusable SDK packages reused across 5+ production apps. Core expertise in Dart, Flutter, Clean Architecture, and GetX/BLoC.
+Software engineer focused on building and shipping iOS and Android apps with Flutter and Dart. At Prepseed, I develop mobile apps, build reusable Flutter SDKs, and manage releases to the App Store and Google Play.
 \vspace{-4pt}
 
 %-----------TECHNICAL SKILLS-----------
